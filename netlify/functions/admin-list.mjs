@@ -1,7 +1,7 @@
 import { subs, json, verifyToken } from "../lib/common.mjs";
 
 export default async (req) => {
-  if (!verifyToken(req)) return json({ ok: false, error: "unauthorized" }, 401);
+  if (!(await verifyToken(req))) return json({ ok: false, error: "unauthorized" }, 401);
   const s = subs();
   if (req.method === "POST") {
     let b = {};

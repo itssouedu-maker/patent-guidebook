@@ -69,6 +69,18 @@ details summary{cursor:pointer;color:var(--navy);font-weight:500}
 <body>
 <header><div class="in"><h1>특허로, 바로 출원 가이드북 · 관리자<small>2026 지식재산권 교육(실전편) 제출 현황</small></h1><button class="btn ghost" id="out" hidden>로그아웃</button></div></header>
 
+<div class="login" id="setup" hidden>
+  <h2>관리자 계정 만들기</h2>
+  <p style="margin:0;color:var(--mute);font-size:14px">처음 한 번만 설정합니다. 설정한 뒤에는 이 화면이 다시 나오지 않아요.</p>
+  <form id="sf">
+    <label for="sid">아이디</label><input id="sid" autocomplete="username" value="admin" required>
+    <label for="spw">비밀번호 <small>8자 이상</small></label><input id="spw" type="password" autocomplete="new-password" required>
+    <label for="spw2">비밀번호 확인</label><input id="spw2" type="password" autocomplete="new-password" required>
+    <p class="err" id="serr" aria-live="polite"></p>
+    <button class="btn" style="width:100%;margin-top:6px" id="sbtn">설정하고 시작</button>
+  </form>
+</div>
+
 <div class="login" id="login">
   <h2>관리자 로그인</h2>
   <p style="margin:0;color:var(--mute);font-size:14px">학생 제출 내용을 확인하는 화면입니다.</p>
@@ -121,7 +133,7 @@ async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{'conte
 $('lf').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='';$('lbtn').disabled=true;
   try{const {status,j}=await api('/api/admin-login',{method:'POST',body:JSON.stringify({id:$('uid').value.trim(),password:$('upw').value})});
     if(status===200&&j.token){token=j.token;try{sessionStorage.setItem('pwb-admin',token)}catch(x){}$('upw').value='';start()}
-    else $('lerr').textContent=status===429?'로그인 실패가 많아 5분 동안 잠겼어요. 잠시 뒤 다시 시도하세요.':status===503?'서버에 관리자 계정이 아직 설정되지 않았어요(Netlify 환경변수 확인).':'아이디 또는 비밀번호가 맞지 않아요.'}
+    else $('lerr').textContent=status===429?'로그인 실패가 많아 5분 동안 잠겼어요. 잠시 뒤 다시 시도하세요.':status===409?'관리자 계정이 아직 없어요. 페이지를 새로고침해서 계정을 만들어 주세요.':'아이디 또는 비밀번호가 맞지 않아요.'}
   catch(x){$('lerr').textContent='서버에 연결하지 못했어요.'}
   finally{$('lbtn').disabled=false}});
 
@@ -138,7 +150,7 @@ async function load(incremental){
     lastNow=j.now||new Date().toISOString();
     render();$('st').textContent=`${t2(lastNow)} 기준 · 30초마다 자동 새로고침`}
   catch(e){$('st').textContent='불러오지 못했어요. 새로고침을 눌러 주세요.'}}
-function start(){$('login').hidden=true;$('app').hidden=false;$('out').hidden=false;load(false);clearInterval(timer);timer=setInterval(()=>load(true),30000)}
+function start(){$('login').hidden=true;$('setup').hidden=true;$('app').hidden=false;$('out').hidden=false;load(false);clearInterval(timer);timer=setInterval(()=>load(true),30000)}
 $('ref').onclick=()=>load(false);
 
 function view(){
@@ -203,7 +215,20 @@ $('csv').onclick=()=>{const v=view();const H=['제출시각','종류','이름','
   const blob=new Blob(['﻿'+[H.map(q).join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download=`가이드북_제출현황_${d.getMonth()+1}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.csv`;document.body.appendChild(a);a.click();a.remove()};
 
-if(token)start();
+$('sf').addEventListener('submit',async e=>{e.preventDefault();$('serr').textContent='';
+  const id=$('sid').value.trim(),pw=$('spw').value;
+  if(id.length<3){$('serr').textContent='아이디를 3자 이상 적어 주세요.';return}
+  if(pw.length<8){$('serr').textContent='비밀번호를 8자 이상 적어 주세요.';return}
+  if(pw!==$('spw2').value){$('serr').textContent='비밀번호 확인이 같지 않아요.';return}
+  $('sbtn').disabled=true;
+  try{const {status,j}=await api('/api/admin-login',{method:'POST',body:JSON.stringify({action:'setup',id,password:pw})});
+    if(status===200&&j.token){token=j.token;try{sessionStorage.setItem('pwb-admin',token)}catch(x){}$('spw').value=$('spw2').value='';$('setup').hidden=true;start()}
+    else if(status===409){$('setup').hidden=true;$('login').hidden=false;$('lerr').textContent='이미 관리자 계정이 있어요. 로그인해 주세요.'}
+    else $('serr').textContent='설정하지 못했어요. 다시 시도해 주세요.'}
+  catch(x){$('serr').textContent='서버에 연결하지 못했어요.'}
+  finally{$('sbtn').disabled=false}});
+async function checkSetup(){try{const {j}=await api('/api/admin-login');if(j&&j.setup){$('login').hidden=true;$('setup').hidden=false;$('sid').focus()}}catch(e){}}
+if(token)start();else checkSetup();
 }
 </script>
 </body>
