@@ -1,0 +1,14 @@
+{
+  "name": "patent-guidebook",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  },
+  "private": true,
+  "type": "module"
+}

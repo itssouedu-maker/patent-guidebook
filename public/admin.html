@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>가이드북 관리자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10131f);--ink:light-dark(#151a33,#e9ebf5);--mute:light-dark(#5a6078,#a3a8c0);
+--navy:light-dark(#232c7a,#2a3488);--navy2:light-dark(#1a2160,#1b2058);--lav:light-dark(#ece8f6,#22233a);
+--line:light-dark(#d9dbe6,#2f3450);--panel:light-dark(#f7f7fb,#171b2b);--green:light-dark(#2f9a3e,#5cc56a);--greenbg:light-dark(#e6f5e8,#16301b);
+--amber:light-dark(#a35a00,#f0b25a);--amberbg:light-dark(#fff3dd,#3a2a10);--red:light-dark(#b3261e,#ff8a80);--redbg:light-dark(#fde8e6,#3a1714)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,sans-serif;margin:0;word-break:keep-all;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:18px max(3vw,16px)}
+header .in{max-width:1400px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:22px;margin:0;font-weight:900;flex:1 1 auto}
+header small{opacity:.85;display:block;font-weight:400;font-size:13px}
+main{max-width:1400px;margin:0 auto;padding:18px max(3vw,16px) 60px}
+.btn{font:inherit;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:500}
+.btn.ghost{background:transparent;color:inherit;border-color:var(--line)}
+header .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.danger{background:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.login{max-width:380px;margin:9vh auto;border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--panel)}
+.login h2{margin:0 0 4px}.login label{display:block;margin:14px 0 4px;font-weight:500}.login input{width:100%}
+.err{color:var(--red);min-height:1.4em;margin:10px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.kpi b{display:block;font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input[type=search]{flex:1 1 220px}
+.bar label{display:flex;gap:6px;align-items:center;font-size:14px}
+.status{color:var(--mute);font-size:13px;margin-left:auto}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+th{background:var(--panel);font-weight:700;position:sticky;top:0}
+td.t{white-space:normal;min-width:180px}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--lav)}
+tr.new{animation:hl 3s ease-out}@keyframes hl{from{background:var(--amberbg)}to{background:transparent}}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--lav)}
+.tag.m{background:var(--greenbg);color:var(--green)}
+.dots{display:inline-flex;gap:3px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}.dots i.on{background:var(--green)}
+.hi{color:var(--red);font-weight:700}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.15);overflow-y:auto;z-index:20;padding:20px 22px 60px}
+.drawer h2{margin:0 0 2px;font-size:20px}
+.drawer h3{font-size:15px;margin:20px 0 6px;color:var(--navy)}
+@media(prefers-color-scheme:dark){.drawer h3{color:#b9c0ff}}
+.drawer .sub{color:var(--mute);font-size:13px}
+.drawer pre{white-space:pre-wrap;word-break:break-word;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.6 ui-monospace,Consolas,monospace;margin:0}
+.drawer table{font-size:13px}.drawer td,.drawer th{white-space:normal}
+.rt{border-left:4px solid var(--amber);background:var(--amberbg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13px}
+.rt.h{border-color:var(--red);background:var(--redbg)}
+.rt p{margin:3px 0}
+.close{position:sticky;top:0;float:right}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:19}
+details summary{cursor:pointer;color:var(--navy);font-weight:500}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.status{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>특허로, 바로 출원 가이드북 · 관리자<small>2026 지식재산권 교육(실전편) 제출 현황</small></h1><button class="btn ghost" id="out" hidden>로그아웃</button></div></header>
+
+<div class="login" id="login">
+  <h2>관리자 로그인</h2>
+  <p style="margin:0;color:var(--mute);font-size:14px">학생 제출 내용을 확인하는 화면입니다.</p>
+  <form id="lf">
+    <label for="uid">아이디</label><input id="uid" autocomplete="username" required>
+    <label for="upw">비밀번호</label><input id="upw" type="password" autocomplete="current-password" required>
+    <p class="err" id="lerr" aria-live="polite"></p>
+    <button class="btn" style="width:100%;margin-top:6px" id="lbtn">로그인</button>
+  </form>
+</div>
+
+<main id="app" hidden>
+  <div class="kpis">
+    <div class="kpi"><b id="kStu">0</b><span>제출한 학생</span></div>
+    <div class="kpi"><b id="kMen">0</b><span>멘토 확인 기록</span></div>
+    <div class="kpi"><b id="kApp">0</b><span>출원번호 입력 학생</span></div>
+    <div class="kpi"><b id="kLast">—</b><span>마지막 제출</span></div>
+  </div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="이름, 팀, 발명의 명칭 검색" aria-label="검색">
+    <select id="fU" aria-label="대학"><option value="">모든 대학</option><option>제주관광대학교</option><option>제주대학교</option><option>제주한라대학교</option><option>기타</option></select>
+    <select id="fK" aria-label="종류"><option value="">학생 제출 + 멘토 확인</option><option value="student">학생 제출만</option><option value="mentor">멘토 확인만</option></select>
+    <label><input type="checkbox" id="latest" checked> 학생별 최신만</label>
+    <button class="btn ghost" id="ref">새로고침</button>
+    <button class="btn ghost" id="csv">CSV 내려받기</button>
+    <span class="status" id="st"></span>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>시각</th><th>종류</th><th>이름</th><th>대학</th><th>팀</th><th>발명의 명칭</th><th>단계</th><th>멘토 확인</th><th>청구항</th><th>레드팀 위험</th><th>출원번호</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+</main>
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="dr" hidden aria-live="polite"></aside>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STEPS=['출원 준비','아이디어 검증','발명 정리','선행기술 비교','명세서 초안','특허로 제출','출원 이후'];
+let token='';try{token=sessionStorage.getItem('pwb-admin')||''}catch(e){}
+let items=[],newIds=new Set(),lastNow='',timer=null;
+
+const t2=iso=>{const d=new Date(iso);if(isNaN(d))return '—';const p=n=>String(n).padStart(2,'0');return `${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const who=x=>{const s=x.student||{};return s.name?s.name+'|'+s.univ:'cid:'+x.clientId};
+const dots=m=>'<span class="dots">'+STEPS.map((n,i)=>`<i class="${m&&m[i]?'on':''}" title="${i}. ${n}${m&&m[i]?' · '+esc(m[i]):''}"></i>`).join('')+'</span>';
+
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{}),...(opt.headers||{})}});let j={};try{j=await r.json()}catch(e){}return {status:r.status,j}}
+
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='';$('lbtn').disabled=true;
+  try{const {status,j}=await api('/api/admin-login',{method:'POST',body:JSON.stringify({id:$('uid').value.trim(),password:$('upw').value})});
+    if(status===200&&j.token){token=j.token;try{sessionStorage.setItem('pwb-admin',token)}catch(x){}$('upw').value='';start()}
+    else $('lerr').textContent=status===429?'로그인 실패가 많아 5분 동안 잠겼어요. 잠시 뒤 다시 시도하세요.':status===503?'서버에 관리자 계정이 아직 설정되지 않았어요(Netlify 환경변수 확인).':'아이디 또는 비밀번호가 맞지 않아요.'}
+  catch(x){$('lerr').textContent='서버에 연결하지 못했어요.'}
+  finally{$('lbtn').disabled=false}});
+
+function logout(msg){token='';try{sessionStorage.removeItem('pwb-admin')}catch(e){}clearInterval(timer);items=[];$('app').hidden=true;$('out').hidden=true;$('login').hidden=false;closeDr();if(msg)$('lerr').textContent=msg}
+$('out').onclick=()=>logout();
+
+async function load(incremental){
+  $('st').textContent='불러오는 중…';
+  try{const {status,j}=await api('/api/admin-list'+(incremental&&lastNow?'?since='+encodeURIComponent(lastNow):''));
+    if(status===401)return logout('로그인이 만료됐어요. 다시 로그인해 주세요.');
+    if(!j.ok)throw 0;
+    if(incremental){const have=new Set(items.map(x=>x.id));const add=j.items.filter(x=>!have.has(x.id));add.forEach(x=>newIds.add(x.id));items=add.concat(items)}
+    else{items=j.items}
+    lastNow=j.now||new Date().toISOString();
+    render();$('st').textContent=`${t2(lastNow)} 기준 · 30초마다 자동 새로고침`}
+  catch(e){$('st').textContent='불러오지 못했어요. 새로고침을 눌러 주세요.'}}
+function start(){$('login').hidden=true;$('app').hidden=false;$('out').hidden=false;load(false);clearInterval(timer);timer=setInterval(()=>load(true),30000)}
+$('ref').onclick=()=>load(false);
+
+function view(){
+  const q=$('q').value.trim().toLowerCase(),u=$('fU').value,k=$('fK').value;
+  let v=items.filter(x=>(!k||x.kind===k)&&(!u||(x.student||{}).univ===u)&&(!q||[(x.student||{}).name,(x.student||{}).team,x.title].join(' ').toLowerCase().includes(q)));
+  if($('latest').checked){const seen=new Set();v=v.filter(x=>{const w=who(x);if(seen.has(w))return false;seen.add(w);return true})}
+  return v}
+function render(){
+  const stu=new Set(items.filter(x=>x.kind==='student').map(who));
+  const latestBy={};items.forEach(x=>{const w=who(x);if(!latestBy[w])latestBy[w]=x});
+  $('kStu').textContent=stu.size;
+  $('kMen').textContent=items.filter(x=>x.kind==='mentor').length;
+  $('kApp').textContent=Object.values(latestBy).filter(x=>x.kind==='student'&&x.appNo).length;
+  $('kLast').textContent=items[0]?t2(items[0].serverTime).slice(6):'—';
+  const v=view();
+  $('tb').innerHTML=v.length?v.map(x=>{const s=x.student||{};const rh=(x.redteam||{}).high||0;
+    return `<tr data-id="${esc(x.id)}" class="${newIds.has(x.id)?'new':''}" tabindex="0"><td>${t2(x.serverTime)}</td><td><span class="tag ${x.kind==='mentor'?'m':''}">${x.kind==='mentor'?'멘토 확인':'학생 제출'}</span></td><td>${esc(s.name||'(미입력)')}</td><td>${esc(s.univ||'')}</td><td>${esc(s.team||'')}</td><td class="t">${esc(x.title||'—')}</td><td>${Number.isInteger(x.step)?x.step+'. '+esc(STEPS[x.step]||''):''}</td><td>${dots(x.mentor)}</td><td>${x.claimCount||0}</td><td>${rh?`<span class="hi">${rh}</span>`:'0'}</td><td>${esc(x.appNo||'')}</td></tr>`}).join(''):'<tr><td colspan="11" class="empty">아직 제출이 없어요.</td></tr>';
+  newIds.clear()}
+['q','fU','fK','latest'].forEach(id=>$(id).addEventListener('input',render));
+$('tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openDr(tr.dataset.id)});
+$('tb').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)openDr(tr.dataset.id)}});
+
+function sec(t,body){return body?`<h3>${t}</h3>${body}`:''}
+function pre(s){return s?`<pre>${esc(s)}</pre>`:''}
+let delArm=0;
+function openDr(id){const x=items.find(i=>i.id===id);if(!x)return;const s=x.student||{},f=x.fields||{};
+  const hist=items.filter(i=>who(i)===who(x));
+  const comps=(x.comps||[]).filter(c=>c.name);
+  const kws=(x.keywords||[]).filter(k=>k.k);
+  const docs=(x.docs||[]).filter(d=>d&&(d.no||d.t));
+  const rt=(x.redteam||{}).items||[];
+  $('dr').innerHTML=`<button class="btn ghost close" id="dx">닫기</button>
+  <h2>${esc(s.name||'(이름 미입력)')} <span style="font-weight:400;font-size:15px">${esc(s.univ||'')}${s.team?' · '+esc(s.team):''}</span></h2>
+  <div class="sub">${x.kind==='mentor'?'멘토 확인 기록':'학생 제출'} · ${t2(x.serverTime)} · ${Number.isInteger(x.step)?esc(STEPS[x.step]||''):''} 단계에서 보냄</div>
+  ${sec('발명의 명칭',pre(x.title))}
+  ${sec('아이디어 한 문장',pre(x.ideaOne))}
+  ${sec('멘토 확인',dots(x.mentor)+' '+esc(Object.entries(x.mentor||{}).map(([k,v])=>k+'단계 '+v).join(' · ')))}
+  ${sec('출원',x.appNo||x.appDate?pre(`출원번호: ${x.appNo||'-'}\n출원일: ${x.appDate||'-'}\n제출 체크: ${x.subDone||0}/9`):'')}
+  ${sec('1단계 판정',(x.verdict||[]).length?pre((x.verdict||[]).join('\n')):'')}
+  ${sec(`레드팀 (높은 위험 ${(x.redteam||{}).high||0} · 점검 필요 ${(x.redteam||{}).mid||0})`,rt.map(r=>`<div class="rt ${r.lv==='h'?'h':''}"><b>${esc(r.who)}</b><p>공격: ${esc(r.atk)}</p><p>방어 메모: ${r.def?esc(r.def):'<span style="color:var(--mute)">없음</span>'}</p></div>`).join(''))}
+  ${sec('발명 정리',pre([['기술분야',f.field],['상황',f.situation],['문제',f.problem],['과제',f.goal],['효과',f.effect],['변형 예',f.variants]].filter(a=>a[1]).map(a=>a[0]+': '+a[1]).join('\n')))}
+  ${sec('구성요소',comps.length?`<div class="scroll"><table><tr><th>부호</th><th>이름</th><th>하는 일</th><th>핵심</th></tr>${comps.map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.name)}</td><td>${esc(c.role)}</td><td>${c.core?'●':''}</td></tr>`).join('')}</table></div>`:'')}
+  ${sec('핵심 단어 · KIPRIS 검색식',kws.length?`<div class="scroll"><table><tr><th>단어</th><th>동의어</th><th>영어</th></tr>${kws.map(k=>`<tr><td>${esc(k.k)}</td><td>${esc(k.s)}</td><td>${esc(k.e)}</td></tr>`).join('')}</table></div>`+pre(x.query):'')}
+  ${sec('선행기술',docs.length?pre(docs.map((d,i)=>`${i+1}. ${d.no||''} ${d.t||''}${d.m?'\n   '+d.m:''}`).join('\n')):'')}
+  ${sec('차별점',pre(x.diff))}
+  ${sec(`청구범위 (${x.claimCount||0}개)`,pre(x.claims))}
+  ${sec('요약서',pre(x.abstract))}
+  ${x.spec?`<h3>명세서 전체</h3><details><summary>펼치기</summary>${pre(x.spec)}</details>`:''}
+  ${sec(`제출 이력 (${hist.length}건)`,pre(hist.map(h=>`${t2(h.serverTime)}  ${h.kind==='mentor'?'멘토 확인':'학생 제출'}  ${h.title||''}`).join('\n')))}
+  <h3>관리</h3><button class="btn ghost" id="ddel">이 기록 삭제</button> <span class="sub" id="dmsg"></span>`;
+  $('dr').hidden=false;$('shade').hidden=false;$('dr').scrollTop=0;$('dx').focus();
+  $('dx').onclick=closeDr;
+  $('ddel').onclick=async ev=>{if(Date.now()-delArm>3000){delArm=Date.now();ev.target.textContent='한 번 더 누르면 삭제돼요';ev.target.classList.add('danger');return}
+    const {status}=await api('/api/admin-list',{method:'POST',body:JSON.stringify({action:'delete',id:x.id})});
+    if(status===200){items=items.filter(i=>i.id!==x.id);closeDr();render()}else if(status===401)logout('로그인이 만료됐어요.');else $('dmsg').textContent='삭제하지 못했어요.'}}
+function closeDr(){$('dr').hidden=true;$('shade').hidden=true}
+$('shade').onclick=closeDr;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDr()});
+
+$('csv').onclick=()=>{const v=view();const H=['제출시각','종류','이름','대학','팀','발명의 명칭','단계','멘토 확인','청구항 수','레드팀 높은 위험','출원번호','출원일','아이디어','기술분야','문제','과제','효과','검색식','차별점','청구범위','요약서'];
+  const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const rows=v.map(x=>{const s=x.student||{},f=x.fields||{};return [new Date(x.serverTime).toLocaleString('ko-KR'),x.kind==='mentor'?'멘토 확인':'학생 제출',s.name,s.univ,s.team,x.title,STEPS[x.step]||'',Object.entries(x.mentor||{}).map(([k,t])=>k+'단계 '+t).join(' / '),x.claimCount||0,(x.redteam||{}).high||0,x.appNo,x.appDate,x.ideaOne,f.field,f.problem,f.goal,f.effect,x.query,x.diff,x.claims,x.abstract].map(q).join(',')});
+  const blob=new Blob(['﻿'+[H.map(q).join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download=`가이드북_제출현황_${d.getMonth()+1}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.csv`;document.body.appendChild(a);a.click();a.remove()};
+
+if(token)start();
+}
+</script>
+</body>
+</html>

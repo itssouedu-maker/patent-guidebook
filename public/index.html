@@ -1,0 +1,838 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>특허로 바로출원 가이드북</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning workbook, used live in a mentoring session
+   IDEA the Korean patent specification sheet with its 【 】 headings, filled in as students work
+   PICTURE a 7-station route across the header showing progress, and the live spec sheet in step 4
+   COLOUR navy ground band (anchor banner), lavender support, anchor green for done, amber for warnings
+   TYPE Noto Sans KR for work, Noto Serif KR for the spec sheet
+   LAYOUT header band with route; below, sticky step list left + work area right; phone stacks with chip row */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10131f);--ink:light-dark(#151a33,#e9ebf5);--mute:light-dark(#5a6078,#a3a8c0);
+--navy:light-dark(#232c7a,#2a3488);--navy2:light-dark(#1a2160,#1b2058);--lav:light-dark(#ece8f6,#22233a);--lav2:light-dark(#b9a7d8,#7e6ea8);
+--line:light-dark(#d9dbe6,#2f3450);--panel:light-dark(#f7f7fb,#171b2b);--green:light-dark(#2f9a3e,#5cc56a);--greenbg:light-dark(#e6f5e8,#16301b);
+--amber:light-dark(#a35a00,#f0b25a);--amberbg:light-dark(#fff3dd,#3a2a10);--red:light-dark(#b3261e,#ff8a80);--redbg:light-dark(#fde8e6,#3a1714);
+--paper:light-dark(#fffdf8,#1c1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:22px}
+.hin{max-width:1240px;margin:0 auto}
+.org{font-size:13px;opacity:.85}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 4px;font-weight:900}
+.sub{opacity:.9;margin:0 0 18px;font-size:15px}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;margin-top:8px}
+.route::before{content:"";position:absolute;left:7%;right:7%;top:19px;height:4px;background:rgba(255,255,255,.25);border-radius:2px}
+.route .fill{position:absolute;left:7%;top:19px;height:4px;background:#7fe08a;border-radius:2px;transition:width .4s}
+.st{position:relative;text-align:center;background:none;border:0;color:#fff;cursor:pointer;padding:0 2px;font:inherit}
+.st b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 6px;border-radius:50%;background:var(--navy2);border:3px solid rgba(255,255,255,.45);font-size:16px;position:relative;z-index:1}
+.st.done b{background:#3aa655;border-color:#7fe08a}
+.st.cur b{background:#fff;color:var(--navy);border-color:#fff}
+.st span{font-size:13px;line-height:1.3;display:block}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;padding-block:28px 60px}
+nav.side{position:sticky;top:16px;align-self:start}
+nav.side button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+nav.side button:hover{background:var(--panel)}
+nav.side button.cur{background:var(--lav);font-weight:700}
+nav.side i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-size:13px;flex:none}
+nav.side button.done i{background:var(--green);border-color:var(--green);color:#fff}
+.tools{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.tools summary{font-size:14px;color:var(--mute);padding:4px 0}
+.tgrid{display:grid;gap:8px;margin-top:8px}
+.gate{position:fixed;inset:0;background:color-mix(in srgb,var(--navy2) 70%,transparent);display:grid;place-items:center;z-index:50;padding:16px}
+.gate .box{background:var(--bg);color:var(--ink);border-radius:16px;padding:24px;max-width:440px;width:100%}
+.gate h3{margin:0 0 6px}
+.gate .box label{display:block;margin-top:10px}.gate .box input[type=text],.gate .box select{width:100%}
+.sendinfo{font-size:14px;color:var(--mute)}.sendinfo.ok{color:var(--green)}
+.pin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pin input{width:8em}
+.mdone{color:var(--green);font-weight:700}
+.figimg{max-width:160px;max-height:110px;border:1px solid var(--line);border-radius:6px;display:block;margin-top:6px;background:#fff}
+.sheet .figs{display:flex;flex-wrap:wrap;gap:10px}
+.sheet .figs figure{margin:0;text-align:center;font-size:13px}
+.sheet .figs img{max-width:150px;max-height:110px;border:1px solid var(--line);background:#fff}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;font-size:15px}
+.chk b{white-space:nowrap}
+.dots{display:flex;gap:4px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--green)}
+.cost{font-size:14px;color:var(--mute);margin-top:6px}
+.stale{font-size:14px;color:var(--amber);margin-top:6px}
+.tools small{color:var(--mute);font-size:13px;line-height:1.4}
+section.step{display:none}
+section.step.on{display:block}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+h3{font-size:19px;margin:28px 0 10px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:62em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.tip{background:var(--lav);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+.warn{background:var(--amberbg);color:var(--ink);border-left:4px solid var(--amber);border-radius:8px;padding:12px 14px;margin:10px 0;font-size:15px}
+.est{display:inline-block;font-size:12px;font-weight:700;color:var(--amber);border:1px solid var(--amber);border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.src{font-size:13px;color:var(--mute)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+label small{font-weight:400;color:var(--mute);margin-left:6px}
+input[type=text],input[type=date],textarea,select{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px color-mix(in srgb,var(--navy) 20%,transparent)}
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--navy);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:34px;padding:5px 12px;font-size:14px}
+.btn:hover{filter:brightness(1.1)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-weight:400;margin:0;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+.check b{display:block}
+.check span{color:var(--mute);font-size:14px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 8px;font-weight:700}
+.q small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:7px 16px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button.on{background:var(--navy);color:#fff}
+.verdict{display:grid;gap:8px;margin-top:16px}
+.v{border-radius:10px;padding:12px 14px;font-size:15px}
+.v.g{background:var(--greenbg);border-left:5px solid var(--green)}
+.v.y{background:var(--amberbg);border-left:5px solid var(--amber)}
+.v.r{background:var(--redbg);border-left:5px solid var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700}
+td input[type=text]{padding:7px 9px;font-size:15px}
+.code{font-weight:700;color:var(--navy);white-space:nowrap}
+:root[data-theme=dark] .code{color:var(--lav2)}
+.mk{display:inline-flex;gap:2px}
+.mk button{font:inherit;width:34px;height:34px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.mk button.on[data-v=O]{background:var(--red);color:#fff;border-color:var(--red)}
+.mk button.on[data-v=△]{background:var(--amber);color:#fff;border-color:var(--amber)}
+.mk button.on[data-v=X]{background:var(--green);color:#fff;border-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer}
+.chip small{color:var(--mute);margin-left:4px;font-size:12px}
+.chip:hover{border-color:var(--navy)}
+.chip.added{background:var(--greenbg);border-color:var(--green)}
+.rt{border:1px solid var(--line);border-left:5px solid var(--mute);border-radius:10px;padding:12px 14px;margin-top:12px;background:var(--bg)}
+.rt.h{border-left-color:var(--red)}.rt.m{border-left-color:var(--amber)}.rt.l{border-left-color:var(--green)}
+.rt .who{font-size:13px;color:var(--mute)}
+.rt .lv{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.rt.h .lv{background:var(--redbg);color:var(--red)}.rt.m .lv{background:var(--amberbg);color:var(--amber)}.rt.l .lv{background:var(--greenbg);color:var(--green)}
+.rt p{margin:4px 0}
+.rt textarea{min-height:60px;margin-top:6px;font-size:15px}
+.rtsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.rtsum div{border-radius:10px;padding:10px;text-align:center;background:var(--panel)}
+.rtsum b{display:block;font-size:26px;line-height:1.1}
+.kgrp{margin-top:12px}
+.kgrp b{font-size:15px}
+.kgrp span{color:var(--mute);font-size:14px;margin-left:6px}
+.ex td,.ex th{font-size:14px}
+.qbox{font-family:ui-monospace,Consolas,monospace;background:var(--paper);border:1.5px dashed var(--lav2);border-radius:10px;padding:12px;overflow-wrap:anywhere;margin:8px 0}
+.specgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.sheet{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 0 var(--line),0 6px 0 -2px var(--panel),0 7px 0 -1px var(--line);padding:28px 26px;font-family:"Noto Serif KR",serif;font-size:14.5px;line-height:1.75;max-height:calc(100vh - 40px);overflow:auto}
+.sheet h4{font-size:15px;margin:14px 0 2px;font-weight:600}
+.sheet p{margin:0 0 4px;white-space:pre-wrap}
+.sheet .ph{color:var(--mute)}
+.sheet .doc{text-align:center;font-weight:600;font-size:17px;margin:0 0 8px;letter-spacing:.2em}
+.sec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--bg)}
+.sec .hd{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.sec .hd b{font-size:16px}
+.sec textarea{margin-top:8px;min-height:96px}
+.cnt{font-size:13px;color:var(--mute)}
+.cnt.over{color:var(--red);font-weight:700}
+.hz{margin:6px 0 0;padding:0;list-style:none}
+.hz li{background:var(--amberbg);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 52px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--lav);display:grid;place-items:center;font-weight:900;color:var(--navy)}
+.steps li b{display:block}
+.steps li span{color:var(--mute);font-size:15px}
+.steps li input{position:absolute;right:0;top:18px;width:22px;height:22px;accent-color:var(--green)}
+.steps li{padding-right:36px}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:14px}
+.dates div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.dates b{display:block;font-size:22px;white-space:nowrap}
+.dates span{font-size:14px;color:var(--mute)}
+.mentor{margin-top:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-top:2px solid var(--line);padding-top:18px}
+.mentor label{margin:0;display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}
+.mentor input{width:22px;height:22px;accent-color:var(--green)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;color:var(--mute);font-size:13px}
+footer .hin{display:grid;gap:4px}
+@media(max-width:1000px){.specgrid{grid-template-columns:minmax(0,1fr)}.sheet{position:static;max-height:none}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:8px}nav.side{position:static}nav.side .list{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}nav.side button{width:auto;white-space:nowrap;flex:none;border:1.5px solid var(--line)}.tgrid{grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}.tools small{grid-column:1/-1}.tools{margin-top:4px}}
+@media(max-width:600px){.st span{font-size:11px}.st b{width:34px;height:34px;font-size:14px}.route::before,.route .fill{top:15px}table{font-size:13px}th,td{padding:6px 4px}}
+@media print{header,nav.side,.mentor,.btn,.tools{display:none!important}section.step{display:block!important;break-after:page}.wrap{display:block}.sheet{position:static;max-height:none}}
+@media(prefers-reduced-motion:reduce){.route .fill{transition:none}html{scroll-behavior:auto}}
+</style>
+
+<header class="pad">
+<div class="hin">
+<div class="org">제주관광대학교 · 제주대학교 · 제주한라대학교 앵커사업단 · 2026 지식재산권 교육(실전편)</div>
+<h1>특허로, 바로 출원 가이드북</h1>
+<p class="sub">내 아이디어를 검증하고, 정리하고, 비교해서 명세서 초안까지. 차례대로 채우면 특허로에 붙여 넣을 글이 완성됩니다.</p>
+<div class="route" id="route"><div class="fill" id="fill"></div></div>
+</div>
+</header>
+
+<div class="wrap pad">
+<nav class="side">
+<div class="list" id="navlist"></div>
+<details class="tools" id="toolsBox" open><summary>저장 · 예시 · 초기화</summary><div class="tgrid">
+<button class="btn ghost sm" id="bSave">내 작업 파일로 저장</button>
+<button class="btn ghost sm" id="bLoad">저장 파일 불러오기</button>
+<select id="exSel" aria-label="예시 고르기" style="font-size:15px;padding:7px 10px"><option value="0">예시 1: 결합식 헬멧 (물건)</option><option value="1">예시 2: 다회용 컵 반납 시스템 (시스템)</option><option value="2">예시 3: 접이식 감귤 수확 바구니 (물건)</option></select>
+<button class="btn ghost sm" id="bEx">고른 예시 채우기</button>
+<button class="btn ghost sm" id="bReset">모두 지우기</button>
+<button class="btn sm" id="bSend" hidden>선생님께 제출</button>
+<input type="file" id="fLoad" accept=".json,application/json" hidden>
+<small>입력한 내용은 이 브라우저에 자동 저장됩니다. 다른 PC에서 이어 하려면 파일로 저장하세요. 공용 PC라면 끝난 뒤 “모두 지우기”를 눌러 주세요.</small>
+</div></details>
+</nav>
+
+<main>
+
+<!-- 0 -->
+<section class="step" data-s="0">
+<h2>0. 출원 준비 점검</h2>
+<p class="lead">출원 당일 막히는 곳은 대부분 여기입니다. 멘토링 시작 전에 모두 체크하세요.</p>
+<div class="card" id="prep"></div>
+<h3>출원인 명의</h3>
+<div class="tip">학생 개인 아이디어는 <b>본인 개인 명의</b>로 출원합니다. 팀원과 함께 만든 아이디어를 공동 출원하면 <b>출원인 모두</b>가 특허고객번호를 갖고 있어야 합니다. 번거로우면 대표 1인에게 위임장을 내고 진행할 수 있습니다. 정부 R&amp;D 과제 결과물은 기관 명의가 원칙입니다.</div>
+<h3>수수료 감면 확인</h3>
+<label for="age">출원인 나이(만)</label>
+<input type="text" id="age" inputmode="numeric" placeholder="예: 22" style="max-width:10em">
+<div id="feeOut" class="verdict"></div>
+<p class="src">감면 비율 출처: <a href="https://kiyul.co.kr/archives/28988" target="_blank" rel="noopener">기율특허법인 2026 수수료 정리</a>, <a href="https://bluepinip.com/insight/patent-cost" target="_blank" rel="noopener">블루핀 특허법률사무소</a> (「특허료 등의 징수규칙」 별표 5 정리, 2026년 기준). 최신 금액은 <a href="https://www.patent.go.kr" target="_blank" rel="noopener">특허로</a> 수수료 안내와 <a href="https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200378" target="_blank" rel="noopener">특허청 수수료 안내</a>에서 확인하세요. 2026.11.26 확인.</p>
+</section>
+
+<!-- 1 -->
+<section class="step" data-s="1">
+<h2>1. 아이디어 검증</h2>
+<p class="lead">질문에 답하면 내 아이디어가 특허로 가도 되는지, 다른 권리가 더 맞는지 바로 보여 줍니다.</p>
+<label for="ideaOne">내 아이디어 한 문장</label>
+<input type="text" id="ideaOne" data-k="ideaOne" placeholder="예: 앞뒤 두 조각으로 나뉘어 접어서 보관할 수 있는 헬멧">
+<div class="card" id="qs"></div>
+<div id="verdict" class="verdict"></div>
+<div class="card rtcard" style="margin-top:22px">
+<div class="row" style="justify-content:space-between"><div><b style="font-size:19px">레드팀 검증</b><p class="src" style="margin:2px 0 0">심사관, 경쟁사, 투자자가 내 아이디어를 공격한다고 가정하고 약점을 찾아요. 2·3단계를 채운 뒤 다시 누르면 더 날카로워집니다.</p></div><button class="btn" id="rtRun">레드팀 공격 시작</button></div>
+<div id="rtOut"></div>
+</div>
+<details class="card"><summary>특허 요건 쉽게 보기</summary>
+<p><b>신규성</b>: 출원 전에 세상에 알려진 적이 없어야 합니다. 내가 SNS, 발표회, 공모전, 판매로 먼저 공개한 것도 포함됩니다.</p>
+<p><b>진보성</b>: 같은 분야 사람이 기존 기술을 보고 쉽게 떠올릴 수 없어야 합니다. 이미 있는 두 물건을 단순히 붙인 것은 어렵습니다.</p>
+<p><b>산업상 이용 가능성</b>: 실제로 만들거나 쓸 수 있어야 합니다.</p>
+<p><b>특허 대상</b>: 자연법칙을 이용한 기술적 아이디어여야 합니다. 게임 규칙, 영업 방법 자체, 단순한 아이디어 구상만으로는 안 됩니다. 다만 그것을 실현하는 장치나 시스템은 대상이 될 수 있습니다.</p>
+</details>
+</section>
+
+<!-- 2 -->
+<section class="step" data-s="2">
+<h2>2. 발명 정리</h2>
+<p class="lead">발명노트입니다. 여기 쓴 말이 4단계 명세서 초안으로 그대로 이어집니다. 짧고 구체적으로 쓰세요.</p>
+<div class="card">
+<label for="title">발명의 명칭 <small>물건 이름으로. 상표나 광고 문구는 안 됩니다</small></label>
+<input type="text" id="title" data-k="title" placeholder="예: 결합식 헬멧">
+<label for="field">기술분야 <small>어느 분야의 무엇인가</small></label>
+<input type="text" id="field" data-k="field" placeholder="예: 안전모">
+<label for="situation">쓰는 상황과 지금 방식</label>
+<textarea id="situation" data-k="situation" placeholder="예: 자전거·킥보드 이용자는 헬멧을 써야 하지만, 헬멧은 부피가 커서 가방에 넣기 어렵다."></textarea>
+<label for="problem">지금 방식의 불편한 점(문제)</label>
+<textarea id="problem" data-k="problem" placeholder="예: 이동 후 헬멧을 들고 다녀야 해 착용률이 낮다."></textarea>
+<label for="goal">이 발명으로 이루려는 것(과제)</label>
+<input type="text" id="goal" data-k="goal" placeholder="예: 보관 시 부피를 줄일 수 있는 헬멧">
+<label for="effect">효과 <small>문제가 어떻게 좋아지는가</small></label>
+<textarea id="effect" data-k="effect" placeholder="예: 보관 부피가 줄어 휴대가 쉬워지고 착용률이 높아진다."></textarea>
+<label for="variants">바꿔도 되는 부분 <small>재료, 모양, 개수, 결합 방식 등 다른 버전</small></label>
+<textarea id="variants" data-k="variants" placeholder="예: 결합부는 자석, 버클, 슬라이드 레일 등으로 할 수 있다."></textarea>
+</div>
+<h3>구성요소 <small style="font-weight:400;color:var(--mute);font-size:15px">발명을 이루는 부품·단계. 부호는 자동으로 붙습니다</small></h3>
+<div class="scroll"><table id="compT"><thead><tr><th style="width:56px">부호</th><th>이름</th><th>하는 일 <small>(“~하는” 꼴)</small></th><th>연결·위치</th><th style="width:60px">핵심</th><th style="width:40px"></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:10px"><button class="btn sm" id="addComp">구성요소 추가</button><span class="src">핵심에 체크한 것이 청구항 1(독립항)에 들어갑니다. 꼭 필요한 것만 체크하세요.</span></div>
+<h3>도면</h3>
+<div class="tip">손스케치나 사진을 올려 두면 멘토와 함께 보며 다듬을 수 있습니다. 올린 그림은 4단계 미리보기에도 나옵니다.</div>
+<details class="card"><summary>제출용 도면 만드는 요령</summary>
+<ol style="margin:10px 0 0;padding-left:1.2em">
+<li><b>흑백 선 그림</b>으로 그립니다. 색칠, 그림자, 배경은 넣지 않습니다.</li>
+<li>도면 하나에 그림 하나. “도 1”, “도 2” 번호는 작성기에서 붙습니다.</li>
+<li>구성요소마다 <b>지시선과 부호(110, 120…)</b>만 적고, 설명 글자는 넣지 않습니다. 부호는 2단계 표와 같아야 합니다.</li>
+<li>기본 세트: 전체 모습(사시도) 1장 + 나눈 모습(분해도) 또는 자른 모습(단면도) 1장 + 사용 모습 1장. 시스템 발명은 블록도와 순서도.</li>
+<li>사진은 선 그림으로 나타내기 어려운 경우에만 씁니다. 손스케치는 깔끔하게 다시 그리거나, 파워포인트 도형으로 따라 그려 이미지로 저장하세요.</li>
+<li>작성기가 받는 이미지 형식(JPG, TIF 등)과 크기 제한은 작성기의 도면 삽입 화면에서 확인하세요. <span class="est">형식 확인 필요</span></li>
+</ol></details>
+<div class="scroll"><table id="figT"><thead><tr><th style="width:70px">도면</th><th>무엇을 보여 주나</th><th style="width:150px">스케치·사진</th><th style="width:40px"></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:10px"><button class="btn sm" id="addFig">도면 추가</button></div>
+</section>
+
+<!-- 3 -->
+<section class="step" data-s="3">
+<h2>3. 선행기술 비교</h2>
+<p class="lead">비슷한 특허를 KIPRIS에서 찾아 내 구성요소와 하나씩 비교합니다. 비교표가 내 차별점을 알려 줍니다.</p>
+<div class="card">
+<div class="row" style="justify-content:space-between"><b style="font-size:18px">핵심 단어 찾기</b><button class="btn sm" id="findKw">내 발명에서 핵심 단어 찾기</button></div>
+<p class="src" style="margin:6px 0 0">2단계에 쓴 명칭, 구성요소, 과제, 효과에서 자주 나오고 중요한 단어를 골라 세 묶음으로 보여 줍니다. 누르면 아래 표에 동의어·영어와 함께 들어갑니다.</p>
+<div id="kwFound"></div>
+<div class="tip" style="margin-bottom:0"><b>고르는 요령</b> ① <b>무엇</b>(발명 대상) 1개 + ② <b>어떻게</b>(남과 다른 핵심 구성) 1~2개 + 필요하면 ③ <b>왜</b>(목적·기능) 1개. 단어는 2~3개로 시작하세요. “장치, 방법, 부재, 수단”처럼 어디에나 나오는 말은 빼세요.</div>
+</div>
+<details class="card" id="kwEx"><summary>예시 보기: 결합식 헬멧의 검색식 만들기</summary>
+<div class="scroll" style="margin-top:10px"><table class="ex">
+<thead><tr><th>묶음</th><th>핵심 단어</th><th>동의어</th><th>영어</th><th>왜 골랐나</th></tr></thead>
+<tbody>
+<tr><td>무엇</td><td><b>헬멧</b></td><td>안전모, 보호모</td><td>helmet</td><td>발명 대상. 특허 문서는 “안전모”라고 쓰는 경우가 많아요</td></tr>
+<tr><td>어떻게</td><td><b>분리</b></td><td>결합, 탈착, 분할</td><td>detachable, separable</td><td>두 조각으로 나뉘는 구조가 핵심</td></tr>
+<tr><td>왜</td><td><b>보관</b></td><td>수납, 휴대, 접이</td><td>storage, foldable</td><td>부피를 줄여 보관하는 목적</td></tr>
+</tbody></table></div>
+<p style="margin:12px 0 4px"><b>1차 검색식</b> (무엇 + 어떻게)</p>
+<div class="qbox">(헬멧+안전모+보호모+helmet)*(분리+결합+탈착+분할+detachable+separable)</div>
+<p style="margin:12px 0 4px"><b>결과가 너무 많으면</b> 세 번째 묶음을 더해 좁힙니다</p>
+<div class="qbox">(헬멧+안전모+보호모+helmet)*(분리+결합+탈착+분할+detachable+separable)*(보관+수납+휴대+접이+storage+foldable)</div>
+<p class="src" style="margin:8px 0 0">결과가 너무 적으면 동의어를 늘리거나 묶음을 하나 빼세요. 50~200건이면 제목과 대표도면을 훑어보기 좋은 양입니다. 영어 단어는 해외 특허(미국·유럽 등)를 함께 볼 때 씁니다.</p>
+<div class="row" style="margin-top:10px"><button class="btn ghost sm" id="useEx">이 예시를 표에 넣어 보기</button></div>
+</details>
+<details class="card"><summary>예시 보기: 다회용 컵 반납 시스템 (앱·서버가 있는 발명)</summary>
+<div class="scroll" style="margin-top:10px"><table class="ex">
+<thead><tr><th>묶음</th><th>핵심 단어</th><th>동의어</th><th>영어</th><th>왜 골랐나</th></tr></thead>
+<tbody>
+<tr><td>무엇</td><td><b>다회용 컵</b></td><td>다회용기, 재사용 컵, 텀블러</td><td>reusable cup</td><td>발명 대상. 특허 문서는 “용기”라는 말을 많이 써요</td></tr>
+<tr><td>어떻게</td><td><b>반납</b></td><td>회수, 수거, 반환</td><td>return, collection</td><td>무인 반납함이 핵심 동작</td></tr>
+<tr><td>어떻게</td><td><b>식별</b></td><td>인식, QR, RFID</td><td>identification, tag</td><td>컵마다 코드를 읽는 방식</td></tr>
+<tr><td>왜</td><td><b>보증금</b></td><td>환급, 디파짓</td><td>deposit, refund</td><td>보증금을 자동으로 돌려주는 목적</td></tr>
+</tbody></table></div>
+<p style="margin:12px 0 4px"><b>1차 검색식</b></p>
+<div class="qbox">(다회용+다회용기+재사용+텀블러+reusable)*(반납+회수+수거+반환+return)</div>
+<p style="margin:12px 0 4px"><b>좁히기</b> (방식 + 목적 추가)</p>
+<div class="qbox">(다회용+다회용기+재사용+텀블러+reusable)*(반납+회수+수거+반환+return)*(식별+인식+QR+RFID)*(보증금+환급+deposit)</div>
+<p class="src" style="margin:8px 0 0">“다회용 컵”처럼 띄어 쓴 말은 문서마다 표기가 달라서 “다회용”처럼 짧게 넣는 편이 잘 걸립니다. 시스템 발명은 장치 이름보다 동작(반납, 인식, 반환)으로 찾는 것이 효과적입니다.</p>
+</details>
+<ol class="steps">
+<li><b>핵심 단어를 정하고 비슷한 말로 넓히기</b><span>아래 표에 핵심 단어와 동의어, 영어를 적으면 검색식이 만들어집니다.</span></li>
+<li><b><a href="https://www.kipris.or.kr" target="_blank" rel="noopener">KIPRIS(kipris.or.kr)</a>에서 특허·실용신안 검색</b><span>검색식을 붙여 넣고, 결과가 너무 많으면 단어를 더하고, 없으면 동의어를 늘립니다.</span></li>
+<li><b>가장 비슷한 3건을 골라 아래에 기록</b><span>제목만 보지 말고 대표도면과 청구항 1을 읽으세요.</span></li>
+</ol>
+<div class="scroll" style="margin-top:14px"><table id="kwT"><thead><tr><th>핵심 단어</th><th>동의어 (쉼표로)</th><th>영어 (쉼표로)</th><th style="width:40px"></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:10px"><button class="btn sm" id="addKw">단어 추가</button></div>
+<p style="margin:14px 0 0"><b>KIPRIS 검색식</b></p>
+<div class="qbox" id="qOut"></div>
+<div class="row"><button class="btn sm" id="cpQ">검색식 복사</button><span class="src">동의어와 영어는 + 로 묶이고, 단어끼리는 * 로 이어집니다. KIPRIS 연산자: <b>*</b> 그리고(AND), <b>+</b> 또는(OR), <b>!</b> 제외(NOT, *와 함께. 예: 자동차*!엔진), <b>"  "</b> 붙은 말 그대로 찾기(예: "식별 코드"), <b>^</b> 가까이 있는 말(예: 자동차^2각도). 출처: <a href="https://catchus.kr/insights/how-to-start-patent-search" target="_blank" rel="noopener">KIPRIS 검색 도움말 정리(2026.9.29 확인)</a></span></div>
+<h3>찾은 선행기술</h3>
+<div id="docs"></div>
+<h3>구성요소 대비표</h3>
+<p class="src">O = 선행기술에 같은 것이 있음, △ = 비슷함, X = 없음</p>
+<div class="scroll"><table id="cmpT"></table></div>
+<div id="diffOut" class="verdict"></div>
+</section>
+
+<!-- 4 -->
+<section class="step" data-s="4">
+<h2>4. 명세서 초안</h2>
+<p class="lead">앞 단계 내용으로 자동 작성된 초안입니다. 고친 내용은 그대로 남습니다. 항목별로 복사해 <b>통합명세서작성기</b>의 같은 칸에 붙여 넣으세요.</p>
+<div class="row"><button class="btn" id="cpAll">명세서 전체 복사</button><button class="btn ghost" id="dlTxt">텍스트 파일로 저장</button><button class="btn ghost" id="prt">인쇄 / PDF</button></div>
+<div class="specgrid" style="margin-top:14px">
+<div id="secs"></div>
+<div class="sheet" id="sheet" aria-label="명세서 미리보기"></div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="step" data-s="5">
+<h2>5. 특허로 제출</h2>
+<p class="lead">명세서 작성기 → 서식 작성기 → 온라인 제출 순서입니다. 하나씩 끝낼 때마다 체크하세요.</p>
+<div class="warn">메뉴 이름과 위치는 특허로 화면 개편에 따라 조금 다를 수 있습니다. 화면이 다르면 멘토에게 손을 들어 주세요.</div>
+<ol class="steps" id="subSteps"></ol>
+<h3>수수료와 감면</h3>
+<div class="scroll"><table>
+<thead><tr><th>항목</th><th>기본</th><th>19~29세 85% 감면</th><th>그 밖의 개인 70% 감면</th><th>언제</th></tr></thead>
+<tbody>
+<tr><td>특허 출원료(전자출원)</td><td style="white-space:nowrap">46,000원</td><td style="white-space:nowrap">약 6,900원</td><td style="white-space:nowrap">약 13,800원</td><td>출원할 때. 명세서·도면·요약서가 20면을 넘으면 1면마다 1,000원 추가</td></tr>
+<tr><td>심사청구료</td><td>166,000원 + 청구항 1개당 51,000원</td><td>기본의 15% 납부</td><td>기본의 30% 납부</td><td>출원일부터 3년 안 (나중에 해도 됨)</td></tr>
+<tr><td>설정등록료(1~3년분)</td><td>13,000원 + 청구항 1개당 12,000원</td><td>기본의 15% 납부</td><td>기본의 30% 납부</td><td>등록 결정 후</td></tr>
+</tbody></table></div>
+<p class="src">출처: 「특허료 등의 징수규칙」을 정리한 <a href="https://kiyul.co.kr/archives/28988" target="_blank" rel="noopener">기율특허법인 2026 수수료 정리</a>, <a href="https://bluepinip.com/insight/patent-cost" target="_blank" rel="noopener">블루핀 특허법률사무소</a> (2026년 기준, 2026.11.27 확인). 특허청 원문 페이지는 직접 열람하지 못했으니 최종 금액은 특허로 결제 화면에서 확인하세요. 만 6~18세 학생 등은 면제 대상일 수 있습니다.</p>
+<h3>출원번호 기록</h3>
+<div class="card">
+<label for="appNo">출원번호 <small>10-2026-0000000 형식</small></label>
+<input type="text" id="appNo" data-k="appNo" placeholder="10-2026-">
+<label for="appDate">출원일</label>
+<input type="date" id="appDate" data-k="appDate" style="max-width:14em">
+<p class="src">17:00 출원 점검 때 멘토가 이 번호를 확인합니다. 출원번호통지서 PDF도 꼭 저장하세요.</p>
+</div>
+<h3>17:00 출원 점검표</h3>
+<div class="card" id="chk"></div>
+<div class="card" id="sendBox" hidden><b>선생님께 제출</b><p class="src" style="margin:4px 0 10px">지금까지 작성한 내용을 선생님 확인 화면으로 보냅니다. 출원번호를 적은 뒤 한 번 더 제출해 주세요. 도면 그림은 보내지 않아요.</p><div class="row" style="align-items:center"><button class="btn" id="sendBtn">선생님께 제출</button><span class="sendinfo" id="sendInfo"></span></div><p class="src" style="margin:10px 0 0"><button class="btn ghost sm" id="sWho">제출자 정보 바꾸기</button></p></div>
+</section>
+
+<!-- 6 -->
+<section class="step" data-s="6">
+<h2>6. 출원 이후</h2>
+<p class="lead">출원일을 넣으면 앞으로 챙길 날짜를 계산해 줍니다.</p>
+<div class="dates" id="dates"></div>
+<h3>서류 구분</h3>
+<div class="scroll"><table>
+<thead><tr><th>서류</th><th>언제 나오나</th><th>어디에 쓰나</th></tr></thead>
+<tbody>
+<tr><td>출원번호통지서</td><td>온라인 제출 즉시</td><td>출원번호 확인, 급한 출원 증빙</td></tr>
+<tr><td>출원사실증명원</td><td>방식심사 후 약 3~4일</td><td>지원사업·기관 공식 제출</td></tr>
+</tbody></table></div>
+<h3>다음에 할 일</h3>
+<div class="card">
+<p><b>1년 안에 보완하기(국내우선권)</b>: 예를 들어 2026.11.27 출원이면 2027.11.27까지 보완 출원할 수 있습니다. 오늘은 연구노트 수준으로 먼저 출원해 번호와 날짜를 확보하고(이른바 가출원), 1년 안에 명세서를 보완해 다시 출원하면 오늘 날짜를 인정받을 수 있습니다. 단, 보완 출원 때 새로 추가한 내용은 그 출원일 기준으로 판단됩니다.</p>
+<p><b>심사청구</b>: 심사청구를 해야 심사가 시작됩니다. 출원일부터 3년 안에 하면 되고, 사업화 계획이 서면 하세요.</p>
+<p><b>보정</b>: 심사 중 의견제출통지서를 받으면 기한 안에 의견서와 보정서를 낼 수 있습니다. 이때는 전문가 상담을 권합니다.</p>
+<p><b>지역 지원사업 결과물</b>이면 서식의 R&amp;D 사사란 대신 요약서 끝에 지원사업 결과물임을 적습니다.</p>
+</div>
+<p class="src">출처: 「지식재산권 셀프출원 완벽학습가이드」, 「지식재산권 특허출원 멘토 사전교육」, <a href="https://www.law.go.kr/법령/특허법" target="_blank" rel="noopener">특허법</a>(제14조 기간의 계산, 제55조 국내우선권, 제59조 심사청구, 제64조 출원공개).</p>
+</section>
+
+<div class="mentor"><div id="mBox"></div>
+<div class="row"><button class="btn ghost" id="prev">이전</button><button class="btn" id="next">다음 단계</button></div></div>
+</main>
+</div>
+
+<footer class="pad"><div class="hin">
+<span style="color:var(--ink);font-size:14px;font-weight:700">Copyright © 2026 이츠소유 김은영. All rights reserved.</span>
+<span>2026 지식재산권 교육(실전편) 특허로, 바로 출원 · 2026.11.27(금) 제주벤처마루 10층 1001호</span>
+<span>이 가이드북은 학습용 초안 도구입니다. <span class="est">추정</span> 표시는 공식 확인이 더 필요한 내용입니다.</span>
+</div></footer>
+<div class="toast" id="toast"></div>
+<div class="gate" id="subM" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="subMt"><h3 id="subMt">선생님께 제출</h3><p class="src" style="margin:0">처음 한 번만 입력하면 다음부터는 바로 제출돼요.</p>
+<label for="sName">이름</label><input type="text" id="sName" maxlength="20" autocomplete="name" placeholder="예: 홍길동">
+<label for="sUniv">대학</label><select id="sUniv"><option value="">고르세요</option><option>제주관광대학교</option><option>제주대학교</option><option>제주한라대학교</option><option>기타</option></select>
+<label for="sTeam">팀명 <small>선택</small></label><input type="text" id="sTeam" maxlength="30" placeholder="예: 귤농부팀">
+<label class="check" style="margin-top:12px"><input type="checkbox" id="sAgree"><div><b>개인정보 수집·이용 동의</b><span>이름·대학·팀명과 작성 내용은 이번 교육의 멘토링과 결과 정리에만 쓰고, 목적이 끝나면 파기합니다.</span></div></label>
+<p class="src" id="sErr" style="color:var(--red);margin:8px 0 0" aria-live="polite"></p>
+<div class="row" style="margin-top:12px"><button class="btn" id="sGo">제출</button><button class="btn ghost" id="sX">취소</button></div></div></div>
+<div class="gate" id="gate" hidden><div class="box"><h3>이 PC에 남아 있는 작업이 있어요</h3><p id="gateWho" style="margin:0 0 14px"></p><p class="src" style="margin:0 0 16px">내 작업이 아니라면 “새로 시작”을 눌러 주세요. 앞사람의 내용은 지워집니다.</p><div class="row"><button class="btn" id="gateGo">내 작업이에요, 이어서</button><button class="btn ghost" id="gateNew">새로 시작</button></div></div></div>
+
+<script>
+{
+const KEY='patentro-wb-v1';
+const STEPS=['출원 준비','아이디어 검증','발명 정리','선행기술 비교','명세서 초안','특허로 제출','출원 이후'];
+const PREP=[['cust','특허고객번호 발급','특허로(patent.go.kr) 회원가입 후 특허고객번호 부여 신청. 즉시 발급됩니다.'],['cert','인증서 등록','공동인증서·금융인증서 등 특허로에서 쓰는 인증서를 등록했는지 확인'],['sw','전자출원 프로그램 설치','특허로 다운로드 메뉴에서 통합명세서작성기와 통합서식작성기 설치'],['idea','아이디어 자료 준비','명칭, 해결 과제, 해결 수단, 효과, 도면(사진·스케치)'],['pay','수수료 결제 수단','계좌이체나 카드. 감면을 받으면 출원료가 크게 줄어듭니다']];
+const QS=[
+['tech','물건·장치·방법·시스템의 구조나 동작에 관한 아이디어인가요?','게임 규칙, 영업 방법, 디자인 느낌만 있는 것은 “아니오”'],
+['make','실제로 만들거나 쓸 수 있나요?',''],
+['pub','이미 SNS, 발표회, 공모전, 판매 등으로 공개했나요?',''],
+['pub12','공개한 날부터 12개월이 지났나요?','앞 질문이 “예”일 때만 답하세요'],
+['easy','이미 있는 물건 두 개를 단순히 붙인 수준인가요?','같은 분야 사람이 쉽게 떠올릴 수 있으면 “예”'],
+['shape','핵심이 기능보다 겉모양(디자인)인가요?',''],
+['brand','핵심이 이름이나 로고인가요?',''],
+['struct','방법이 아니라 물건의 모양·구조를 바꾼 것인가요?',''],
+['team','다른 사람(팀원, 학교, 기업)과 함께 만들었나요?','']];
+const SUB=[
+['통합명세서작성기 열기','“국내 출원서 작성”에서 “특허명세서 국어”를 선택합니다.'],
+['4단계 초안 붙여 넣기','발명의 명칭부터 요약서까지 항목별로 같은 칸에 붙여 넣습니다.'],
+['도면 넣기','도면 칸에 도면 이미지를 넣고 “도 1, 도 2…” 번호가 초안과 같은지 봅니다.'],
+['오류 점검 후 저장','작성기의 점검 기능으로 빠진 항목을 고친 뒤 명세서 파일을 저장합니다.'],
+['통합서식작성기에서 특허출원서 작성','저장한 명세서 파일을 불러오면 서식 내용이 자동으로 채워집니다. 출원인(특허고객번호)과 발명자를 확인합니다. 정부 R&D 과제면 과제번호와 과제명을 입력합니다.'],
+['감면 사유 선택','수수료 감면 대상이면 감면 항목을 선택합니다. 심사청구는 지금 안 해도 됩니다.'],
+['특허로에서 온라인 제출','인증서로 전자서명하고 제출합니다.'],
+['수수료 납부','안내된 기한 안에 출원료를 냅니다. 미납이면 출원이 무효될 수 있습니다.'],
+['출원번호통지서 저장','출원번호를 아래에 적고 통지서 PDF를 저장합니다.']];
+const HZ=[[/상부|하부|상측|하측|위쪽|아래쪽/,'위치를 못 박는 말입니다. 방향만 바꿔도 피해 갈 수 있어요. “일측의 제1 ○○”, “제2 ○○”처럼 쓰세요.'],[/좌측|우측|왼쪽|오른쪽/,'좌우 위치 한정입니다. “일측”, “타측”으로 넓히세요.'],[/한\s?쌍|두\s?개|2개|세\s?개|3개/,'개수를 좁히는 말입니다. “적어도 하나의”, “복수의”로 바꾸세요.'],[/분리\s?가능|탈착|착탈/,'결합 방식 한정입니다. 일체형으로 만들면 피해 갈 수 있어요. “결합되는”으로 쓰세요.'],[/반드시|오직|만으로|만을/,'범위를 좁히는 말입니다. 꼭 필요한지 확인하세요.'],[/바람직하게|약\s|정도|등의|등을/,'청구항에서 범위가 불명확해질 수 있는 말입니다.']];
+const SECS=[['title','발명의 명칭'],['field','기술분야'],['bg','배경기술'],['prior','선행기술문헌'],['goal','해결하려는 과제'],['means','과제의 해결 수단'],['effect','발명의 효과'],['figs','도면의 간단한 설명'],['detail','발명을 실시하기 위한 구체적인 내용'],['codes','부호의 설명'],['claims','청구범위'],['abs','요약서'],['rep','대표도']];
+
+let S={step:0,f:{},prep:{},qa:{},comps:[],figs:[],kws:[],docs:[{},{},{}],marks:{},sub:{},mentor:{},ov:{},rt:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+const has=w=>{const c=(w||'').trim().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28!==0:false};
+const j=(w,a,b)=>w+(has(w)?a:b);
+const pp=(w,a,b)=>has(w)?a:b;
+const dn=n=>n+([2,4,5,9].includes(n%10)?'는':'은');
+const F=k=>(S.f[k]||'').trim();
+const T=()=>F('title')||'○○ 장치';
+const copy=async(t)=>{try{await navigator.clipboard.writeText(t);toast('복사했어요')}catch(e){toast('복사가 막혀 있어요. 직접 선택해 복사하세요')}};
+const codeOf=i=>String(110+i*10);
+
+/* nav & route */
+function drawNav(){
+  const done=i=>!!S.mentor[i];
+  $('route').innerHTML='<div class="fill" id="fill"></div>'+STEPS.map((n,i)=>`<button class="st ${done(i)?'done':''} ${S.step===i?'cur':''}" data-go="${i}"><b>${done(i)?'✓':i}</b><span>${n}</span></button>`).join('');
+  const cnt=STEPS.filter((_,i)=>done(i)).length;$('fill').style.width=(86*cnt/7)+'%';
+  $('navlist').innerHTML=STEPS.map((n,i)=>`<button class="${done(i)?'done':''} ${S.step===i?'cur':''}" data-go="${i}"><i>${done(i)?'✓':i}</i>${n}</button>`).join('');
+  document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===S.step));
+  drawMentor();$('prev').disabled=S.step===0;$('next').textContent=S.step===6?'처음으로':'다음 단계';
+}
+function go(i){S.step=i;save();drawNav();renderStep();window.scrollTo({top:document.querySelector('.wrap').offsetTop-10})}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+$('prev').onclick=()=>S.step>0&&go(S.step-1);
+$('next').onclick=()=>go(S.step===6?0:S.step+1);
+const PIN='1127';let pinOpen=false;
+function drawMentor(){const v=S.mentor[S.step];
+  $('mBox').innerHTML=v?`<span class="mdone">✓ 멘토 확인 완료${typeof v==='string'?' · '+esc(v):''}</span> <button class="btn ghost sm" data-m="undo">취소</button>`:
+  pinOpen?`<div class="pin"><input type="password" inputmode="numeric" id="pinIn" placeholder="멘토 PIN" aria-label="멘토 PIN"><button class="btn sm" data-m="ok">확인</button><button class="btn ghost sm" data-m="x">닫기</button></div>`:`<button class="btn ghost" data-m="open">멘토 확인 받기</button>`;
+  if(pinOpen&&!v){const i=$('pinIn');i&&i.focus()}}
+$('mBox').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;
+  if(m==='open'){pinOpen=true;drawMentor()}
+  if(m==='x'){pinOpen=false;drawMentor()}
+  if(m==='ok'){if($('pinIn').value.trim()===PIN){const d=new Date();S.mentor[S.step]=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;pinOpen=false;save();drawNav();toast('멘토 확인을 기록했어요');mentorSend()}else{toast('PIN이 맞지 않아요');$('pinIn').value=''}}
+  if(m==='undo'){pinOpen=true;delete S.mentor[S.step];save();drawNav()}});
+$('mBox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pinIn'){e.preventDefault();$('mBox').querySelector('[data-m=ok]').click()}});
+
+/* simple fields */
+document.querySelectorAll('[data-k]').forEach(el=>{el.value=S.f[el.dataset.k]||'';el.addEventListener('input',()=>{S.f[el.dataset.k]=el.value;save();if(el.dataset.k==='appDate')drawDates();if(S.step===5)drawChk()})});
+
+/* 0 prep */
+function drawPrep(){
+  $('prep').innerHTML=PREP.map(([k,b,s])=>`<label class="check"><input type="checkbox" data-p="${k}" ${S.prep[k]?'checked':''}><div><b>${b}</b><span>${s}</span></div></label>`).join('')+'<p class="src" style="margin:10px 0 0"><a href="https://www.patent.go.kr" target="_blank" rel="noopener">특허로 바로가기</a> · 고객번호 신청은 로그인 후 상단 메뉴에서 찾을 수 있습니다.</p>';
+}
+$('prep').addEventListener('change',e=>{const k=e.target.dataset.p;if(k){S.prep[k]=e.target.checked;save()}});
+$('age').value=S.f.age||'';
+$('age').addEventListener('input',e=>{S.f.age=e.target.value;save();drawFee()});
+function drawFee(){
+  const a=parseInt(S.f.age,10);let h='';
+  if(!a&&a!==0)h='<div class="v y">나이를 넣으면 감면 대상인지 알려 드려요.</div>';
+  else if(a<1||a>110)h='<div class="v y">나이를 숫자로 다시 확인해 주세요.</div>';
+  else if(a>=19&&a<30)h='<div class="v g"><b>청년 감면 대상(19~29세): 85% 감면</b><br>출원료·심사청구료·최초 3년분 등록료를 15%만 냅니다. 출원료는 약 6,900원이에요. 서식작성기에서 감면 사유를 꼭 선택하세요.</div>';
+  else if(a<19)h='<div class="v g"><b>면제 또는 감면 대상일 수 있어요</b><br>만 6~18세, 초·중·고 재학생 등은 수수료 면제 대상입니다. 미성년자는 법정대리인 동의가 필요할 수 있어 멘토와 확인하세요.</div>';
+  else if(a>=65)h='<div class="v g"><b>85% 감면 대상(65세 이상)</b><br>출원료·심사청구료·최초 3년분 등록료를 15%만 냅니다.</div>';
+  else h='<div class="v g"><b>개인 70% 감면 대상</b><br>출원료·심사청구료·최초 3년분 등록료를 30%만 냅니다. 출원료는 약 13,800원이에요. 서식작성기에서 감면 사유를 꼭 선택하세요.</div>';
+  $('feeOut').innerHTML=h;
+}
+
+/* 1 idea */
+function drawQs(){
+  $('qs').innerHTML=QS.map(([k,q,s])=>`<div class="q"><p>${q}${s?`<small>${s}</small>`:''}</p><div class="seg" data-q="${k}">${['예','아니오','모름'].map(v=>`<button class="${S.qa[k]===v?'on':''}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('');
+  drawVerdict();
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const k=b.parentElement.dataset.q;S.qa[k]=S.qa[k]===b.dataset.v?'':b.dataset.v;save();drawQs()});
+function drawVerdict(){
+  const a=S.qa,o=[];
+  if(a.tech==='아니오')o.push(['r','특허 대상이 아닐 수 있어요','기술적 구조나 동작이 없으면 특허가 어렵습니다. 이 아이디어를 실현하는 장치·시스템이 무엇인지 멘토와 다시 잡아 보세요.']);
+  if(a.pub==='예'&&a.pub12==='예')o.push(['r','신규성을 잃었을 가능성이 커요','공개 후 12개월이 지나면 내 공개 때문에 거절될 수 있습니다. 공개 이후 새로 개선한 부분을 중심으로 출원을 검토하세요.']);
+  else if(a.pub==='예')o.push(['y','공지예외 주장을 해야 해요','공개일로부터 12개월 안이면 출원서에 공지예외 주장을 하고 공개 증거(게시물 캡처 등)를 냅니다. 공개 날짜와 자료를 준비하세요.']);
+  if(a.easy==='예')o.push(['y','진보성을 보강하세요','단순 결합은 거절되기 쉽습니다. 결합해서 생기는 새로운 효과나, 결합을 위한 특별한 구조를 찾아 핵심으로 삼으세요.']);
+  if(a.shape==='예')o.push(['y','디자인 출원도 검토하세요','겉모양이 핵심이면 디자인권이 더 맞을 수 있습니다. 디자인은 정면·배면·좌측면·우측면·평면·저면의 6면 도면이 기본입니다.']);
+  if(a.brand==='예')o.push(['y','상표 출원이 맞아요','이름·로고는 상표로 보호합니다. 상표는 통합서식작성기에서 바로 출원하고, 고시상품명을 쓰면 수수료가 절약됩니다.']);
+  if(a.struct==='예'&&a.tech!=='아니오')o.push(['g','실용신안도 선택지예요','물건의 형상·구조 개선은 실용신안으로도 출원할 수 있습니다. 오늘은 특허로 진행하고 멘토와 함께 판단하세요.']);
+  if(a.team==='예')o.push(['y','공동 출원 정리가 필요해요','함께 만든 사람은 공동 발명자입니다. 공동 출원이면 모든 출원인이 특허고객번호가 있어야 합니다.']);
+  if(a.tech==='예'&&a.make==='예'&&!o.some(x=>x[0]==='r'))o.unshift(['g','특허 출원으로 진행하세요','기본 요건을 갖췄습니다. 다음 단계에서 발명을 정리하고 선행기술과 비교해 보세요.']);
+  if(!o.length)o.push(['y','질문에 답하면 판정이 나와요','“모름”이 많으면 멘토에게 먼저 물어보세요.']);
+  $('verdict').innerHTML=o.map(([c,t,d])=>`<div class="v ${c}"><b>${t}</b><br>${d}</div>`).join('');
+}
+
+/* red team */
+function redTeam(){
+  const a=S.qa,cs=S.comps.filter(c=>c.name),core=cs.filter(c=>c.core);
+  const D=S.docs.map((d,i)=>i).filter(i=>S.docs[i].no||S.docs[i].t);
+  const R=[];const add=(lv,who,atk,def,id)=>R.push({lv,who,atk,def,id});
+  const txt=[F('title'),F('ideaOne'),...cs.map(c=>c.name+' '+c.role+' '+c.link)].join(' ');
+  /* 심사관: 신규성 */
+  if(!D.length)add('h','심사관 · 신규성','“이미 똑같은 게 있지 않나요?” 아직 KIPRIS 검색 기록이 없어서 새롭다는 근거가 하나도 없습니다.','3단계에서 비슷한 특허 3건을 찾아 비교표를 채우세요.','nov0');
+  else{const full=D.filter(i=>core.length&&core.every(c=>S.marks[S.comps.indexOf(c)+'-'+i]==='O'));
+    if(full.length)add('h','심사관 · 신규성',`“선행기술 ${full.map(i=>i+1).join(', ')}에 청구항 1의 구성이 모두 있습니다.” 이대로면 신규성 없음으로 거절됩니다.`,'선행기술에 없는 구성을 찾아 청구항 1에 넣거나, 발명을 다시 다듬으세요.','nov1');
+    else add('l','심사관 · 신규성','선행기술 하나가 청구항 1의 구성을 모두 갖고 있지는 않습니다.','검색어를 바꿔 한 번 더 찾아보면 더 안전합니다.','nov2')}
+  /* 심사관: 진보성(조합) */
+  if(D.length>=2&&core.length){const each=core.every(c=>D.some(i=>S.marks[S.comps.indexOf(c)+'-'+i]==='O'));
+    if(each)add('h','심사관 · 진보성','“선행기술 1과 2를 합치면 이 발명이 됩니다.” 구성 하나하나가 이미 어딘가에 있어서, 단순 결합이라는 공격을 받기 쉽습니다.','합쳤을 때만 생기는 새로운 효과나, 합치기 위해 바꾼 특별한 구조를 적으세요.','inv1')}
+  if(a.easy==='예')add('m','심사관 · 진보성','“같은 분야 사람이면 쉽게 떠올릴 수준입니다.” 스스로도 단순 결합이라고 답했습니다.','이 아이디어만의 숨은 요령(각도, 순서, 재료 조합 등)을 구성으로 꺼내 보세요.','inv2');
+  if(!F('effect'))add('m','심사관 · 진보성','효과가 비어 있어서 무엇이 더 좋아졌는지 주장할 근거가 없습니다.','숫자나 비교로 효과를 적으세요. 예: 보관 부피 절반, 반납 시간 1분 이내.','inv3');
+  /* 경쟁사: 회피 */
+  const hz=HZ.filter(([r])=>r.test(txt));
+  if(hz.length)add('h','경쟁사 · 회피 설계',`“${hz.map(([r])=>txt.match(r)[0].trim()).join(', ')}만 바꾸면 피해 갈 수 있겠네.” 위치·개수·결합 방식을 좁히는 말이 들어 있습니다.`,'“일측/타측”, “적어도 하나의”, “결합되는”처럼 넓은 말로 바꾸세요.','av1');
+  if(core.length>5)add('m','경쟁사 · 회피 설계',`청구항 1에 핵심 구성이 ${core.length}개입니다. 이 중 하나만 빼고 만들어도 내 권리를 피해 갑니다.`,'꼭 필요한 구성만 남기고 나머지는 종속항으로 내리세요.','av2');
+  if(core.length&&core.length<2)add('m','심사관 · 신규성','청구항 1의 구성이 하나뿐이면 너무 넓어서 선행기술에 걸리기 쉽습니다.','구성 2~4개가 서로 어떻게 연결되는지까지 적으세요.','av3');
+  if(!F('variants'))add('m','경쟁사 · 회피 설계','“재료나 방식만 바꾸면 되겠네.” 변형 예가 없어 명세서가 한 가지 형태로만 읽힐 수 있습니다.','2단계 “바꿔도 되는 부분”에 다른 재료·모양·방식을 적어 두세요.','av4');
+  /* 침해 입증 */
+  if(/서버|앱|어플|알고리즘|소프트웨어|데이터|방법/.test(txt))add('m','권리자(나) · 침해 입증','남이 따라 해도 서버 안이나 앱 내부에서 일어나는 일이면 밖에서 보고 증명하기 어렵습니다.','밖에서 눈에 보이는 동작(화면, 장치, 신호)을 청구항에 포함하세요.','pr1');
+  /* 공개 */
+  if(a.pub==='예')add(a.pub12==='예'?'h':'m','심사관 · 공개',a.pub12==='예'?'공개 후 12개월이 지났습니다. 내 공개 자료가 선행기술이 됩니다.':'이미 공개한 자료가 있습니다. 공지예외 주장을 빠뜨리면 내 자료 때문에 거절됩니다.','공개 날짜와 증거를 모으고, 출원서에서 공지예외 주장을 하세요.','pub');
+  /* 상표·디자인 */
+  if(a.brand==='예')add('m','경쟁 상표권자 · 침해','KIPRIS에 똑같은 이름이 없다고 안심하면 안 됩니다. 발음이나 뜻이 비슷한 등록 상표가 있으면 1년 뒤 거절되고, 그동안 판매한 것까지 손해배상 소송을 당할 수 있습니다.','외관·발음·뜻이 비슷한 상표까지 검색하고, 출원 전 판매는 신중히 하세요.','tm');
+  if(a.shape==='예')add('m','경쟁사 · 모방','기능은 흔하고 모양이 핵심이면 특허로는 모양을 지키기 어렵습니다.','디자인 출원(6면도)을 함께 검토하세요.','ds');
+  if(a.team==='예')add('m','팀원·학교 · 권리 다툼','함께 만든 사람을 빼고 출원하면 나중에 권리 다툼이 생깁니다.','발명자와 출원인을 미리 합의하고, 공동 출원이면 모두 특허고객번호를 준비하세요.','team');
+  if(a.make==='아니오')add('h','심사관 · 산업상 이용','“지금 기술로 만들 수 없거나 실제로 쓸 수 없는 아이디어입니다.” 실현 방법이 없으면 특허를 받을 수 없습니다.','어떤 부품과 방식으로 만들 수 있는지 한 가지 실시 예를 구체적으로 적으세요.','mk');
+  const unk=Object.values(a).filter(v=>v==='모름').length;if(unk>=2)add('m','멘토 · 준비 상태',`아이디어 검증 질문에 “모름”이 ${unk}개 있어요. 모르는 부분이 공격 지점이 됩니다.`,'멘토와 함께 “모름”부터 하나씩 답해 보세요.','unk');
+  if(!F('goal'))add('m','심사관 · 명세서','해결하려는 과제가 비어 있어서 발명의 목적이 보이지 않습니다.','2단계 “이 발명으로 이루려는 것”을 한 문장으로 적으세요.','goal');
+  if(F('effect')&&!/\d/.test(F('effect'))&&/편리|편하|좋|향상|개선|효율|만족/.test(F('effect')))add('m','심사관 · 진보성','“편리해진다, 좋아진다”는 효과는 누구나 쓰는 말이라 설득력이 약합니다.','무엇이 얼마나 나아지는지 구조와 연결해 적으세요. 예: 접으면 높이가 1/3로 줄어 가방에 들어간다.','eff');
+  if(cs.length&&!S.figs.length)add('m','심사관 · 명세서','도면이 하나도 없습니다. 구조를 설명하는 물건 발명은 도면이 없으면 내용을 이해시키기 어렵습니다.','2단계에서 전체 모습과 핵심 부분 도면을 1~3개 추가하세요.','fig');
+  if(/[A-Z]{2,}|®|™|최고|최초|혁신|스마트한|명품/.test(F('title')))add('m','심사관 · 방식','발명의 명칭에 상표나 광고 같은 말이 들어 있습니다. 명칭은 기술 내용을 그대로 나타내야 합니다.','예: “○○ 스마트 컵” 대신 “식별 코드를 구비한 다회용 컵”.','ttl');
+  const nCl=(String(val(auto(),'claims')||'').match(/【청구항\s*\d+】/g)||[]).length;if(nCl>10)add('m','출원인(나) · 비용',`청구항이 ${nCl}개라 심사청구 비용이 커집니다.`,'핵심 위주로 5~10개 안에서 정리하세요.','ncl');
+  /* 투자자 */
+  const sys=/서버|앱|어플|플랫폼|시스템|데이터|단말/.test(txt);
+  add('m','투자자 · 사업성','“고객은 이 문제에 돈을 낼까요? 이 특허가 있으면 경쟁자가 정말 못 따라 하나요?”','돈을 낼 고객 한 명을 구체적으로 적고, 경쟁자가 가장 먼저 베낄 부분이 청구항 1에 들어 있는지 확인하세요.','biz');
+  if(sys)add('m','투자자 · 경쟁','“큰 플랫폼 회사가 같은 기능을 무료로 넣으면 어떻게 되나요?”','데이터, 현장 설치물, 지역 제휴처럼 쉽게 따라 하기 어려운 부분을 사업 계획에 적으세요.','biz2');
+  else add('m','투자자 · 원가','“비슷한 제품을 더 싸게 만들 수 있지 않나요? 이 구조 때문에 원가가 얼마나 오르나요?”','부품 수와 예상 원가를 적고, 특허 구조가 원가를 크게 올리지 않는지 확인하세요.','biz3');
+  return R;
+}
+function drawRT(){
+  const R=redTeam(),c={h:0,m:0,l:0};R.forEach(r=>c[r.lv]++);
+  $('rtOut').innerHTML=`<div class="rtsum"><div><b style="color:var(--red)">${c.h}</b>높은 위험</div><div><b style="color:var(--amber)">${c.m}</b>점검 필요</div><div><b style="color:var(--green)">${c.l}</b>통과</div></div>`+
+  R.sort((x,y)=>'hml'.indexOf(x.lv)-'hml'.indexOf(y.lv)).map(r=>`<div class="rt ${r.lv}"><div class="who">${r.who}<span class="lv">${{h:'높은 위험',m:'점검 필요',l:'통과'}[r.lv]}</span></div><p><b>공격</b> ${esc(r.atk)}</p><p><b>방어</b> ${esc(r.def)}</p>${r.lv!=='l'?`<textarea data-rt="${r.id}" placeholder="우리 팀의 방어 논리를 적어 보세요 (멘토와 함께 점검)" aria-label="방어 메모">${esc((S.rt||{})[r.id]||'')}</textarea>`:''}</div>`).join('')+
+  '<p class="src" style="margin-top:10px">입력 내용을 정해진 규칙으로 점검한 결과입니다. 실제 특허성 판단은 변리사·멘토와 확인하세요.</p>';
+}
+$('rtRun').onclick=()=>{drawRT();toast('레드팀 분석을 마쳤어요')};
+$('rtOut').addEventListener('input',e=>{const k=e.target.dataset.rt;if(k){S.rt=S.rt||{};S.rt[k]=e.target.value;save()}});
+
+/* 2 comps & figs */
+function drawComps(){
+  const tb=$('compT').tBodies[0];
+  tb.innerHTML=S.comps.map((c,i)=>`<tr data-i="${i}"><td class="code">${codeOf(i)}</td><td><input type="text" data-c="name" value="${esc(c.name)}" placeholder="예: 제1 헬멧 부재" aria-label="이름"></td><td><input type="text" data-c="role" value="${esc(c.role)}" placeholder="예: 머리의 일측을 감싸는" aria-label="하는 일"></td><td><input type="text" data-c="link" value="${esc(c.link)}" placeholder="예: 결합부에 의해 제1 부재와 결합되는" aria-label="연결"></td><td style="text-align:center"><input type="checkbox" data-c="core" ${c.core?'checked':''} style="width:22px;height:22px;accent-color:var(--green)" aria-label="핵심"></td><td><button class="btn ghost sm" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join('')||'<tr><td colspan="6" class="src">구성요소를 추가하세요. 보통 3~6개입니다.</td></tr>';
+}
+$('compT').addEventListener('input',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const c=S.comps[+tr.dataset.i],k=e.target.dataset.c;c[k]=k==='core'?e.target.checked:e.target.value;save()});
+$('compT').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){const x=+d;S.comps.splice(x,1);const m={};Object.entries(S.marks).forEach(([k,v])=>{const [c,i]=k.split('-').map(Number);if(c<x)m[k]=v;else if(c>x)m[(c-1)+'-'+i]=v});S.marks=m;save();drawComps()}});
+$('addComp').onclick=()=>{S.comps.push({name:'',role:'',link:'',core:S.comps.length<3});save();drawComps();const ins=$('compT').querySelectorAll('tr:last-child input');ins[0]&&ins[0].focus()};
+function drawFigs(){
+  $('figT').tBodies[0].innerHTML=S.figs.map((f,i)=>`<tr data-i="${i}"><td><b>도 ${i+1}</b></td><td><input type="text" value="${esc(f.d)}" placeholder="예: 헬멧의 사시도" aria-label="도면 설명"></td><td><label class="btn ghost sm" style="margin:0;display:inline-flex;align-items:center">${f.img?'바꾸기':'올리기'}<input type="file" accept="image/*" data-img="${i}" hidden></label>${f.img?`<img class="figimg" src="${f.img}" alt="도 ${i+1} 스케치">`:''}</td><td><button class="btn ghost sm" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join('')||'<tr><td colspan="4" class="src">사시도(전체 모습), 분해도, 단면도처럼 1~4개면 충분합니다.</td></tr>';
+}
+$('figT').addEventListener('input',e=>{if(e.target.type==='file')return;const tr=e.target.closest('tr[data-i]');if(tr){S.figs[+tr.dataset.i].d=e.target.value;save()}});
+$('figT').addEventListener('change',e=>{const i=e.target.dataset.img;if(i===undefined)return;const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    S.figs[+i].img=c.toDataURL('image/jpeg',0.72);try{localStorage.setItem(KEY,JSON.stringify(S));toast('그림을 올렸어요')}catch(err){delete S.figs[+i].img;toast('저장 공간이 부족해요. 더 작은 그림을 올려 주세요')}drawFigs()};im.src=r.result};r.readAsDataURL(f)});
+$('figT').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){S.figs.splice(+d,1);save();drawFigs()}});
+$('addFig').onclick=()=>{S.figs.push({d:''});save();drawFigs()};
+
+/* 3 prior art */
+function drawKw(){
+  $('kwT').tBodies[0].innerHTML=S.kws.map((k,i)=>`<tr data-i="${i}"><td><input type="text" data-c="k" value="${esc(k.k)}" placeholder="예: 헬멧" aria-label="핵심 단어"></td><td><input type="text" data-c="s" value="${esc(k.s)}" placeholder="예: 안전모, 보호모" aria-label="동의어"></td><td><input type="text" data-c="e" value="${esc(k.e)}" placeholder="예: helmet" aria-label="영어"></td><td><button class="btn ghost sm" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join('')||'<tr><td colspan="4" class="src">위의 “핵심 단어 찾기”를 누르거나 직접 추가하세요. 2~3개면 충분합니다.</td></tr>';
+  drawQ();
+}
+function drawQ(){
+  const g=S.kws.map(k=>[k.k,...(k.s||'').split(','),...(k.e||'').split(',')].map(x=>x.trim()).filter(Boolean)).filter(a=>a.length);
+  const qq=w=>/\s/.test(w)?'"'+w+'"':w;$('qOut').textContent=g.length?g.map(a=>a.length>1?'('+a.map(qq).join('+')+')':qq(a[0])).join('*'):'핵심 단어를 입력하면 여기에 검색식이 나와요';
+}
+$('kwT').addEventListener('input',e=>{const tr=e.target.closest('tr[data-i]');if(tr){S.kws[+tr.dataset.i][e.target.dataset.c]=e.target.value;save();drawQ()}});
+$('kwT').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){S.kws.splice(+d,1);save();drawKw()}});
+$('addKw').onclick=()=>{S.kws.push({k:'',s:'',e:''});save();drawKw()};
+/* keyword finder */
+const DICT={'헬멧':['안전모, 보호모','helmet'],'안전모':['헬멧, 보호모','helmet'],'분리':['결합, 탈착, 분할','detachable, separable'],'결합':['체결, 연결, 접합','coupling, connection'],'탈착':['분리, 착탈, 부착','detachable, removable'],'접이':['폴딩, 접철','foldable, folding'],'보관':['수납, 휴대','storage'],'휴대':['휴대용, 포터블','portable'],'턱끈':['끈, 스트랩','strap, chin strap'],'센서':['감지, 감지기, 검출','sensor'],'감지':['센서, 검출, 인식','sensing, detection'],'앱':['어플리케이션, 애플리케이션, 단말','application, app'],'스마트폰':['휴대단말, 이동단말, 단말기','smartphone, mobile terminal'],'알림':['알람, 통지, 경고','notification, alarm'],'자석':['마그넷, 자력','magnet'],'손잡이':['핸들, 그립, 파지부','handle, grip'],'뚜껑':['덮개, 커버, 캡','lid, cover, cap'],'용기':['통, 컨테이너, 케이스','container, vessel'],'컵':['용기, 잔, 텀블러','cup'],'텀블러':['보온병, 물병, 용기','tumbler, bottle'],'물병':['텀블러, 보틀, 용기','bottle'],'가방':['백, 배낭, 파우치','bag'],'충전':['전원 공급, 배터리','charging'],'배터리':['전지, 축전지','battery'],'조명':['램프, 발광, LED','light, lamp'],'카메라':['촬영, 영상, 이미지','camera'],'쓰레기':['폐기물, 분리수거','waste, garbage'],'재활용':['리사이클, 분리수거','recycling'],'우산':['양산, 차양','umbrella'],'의자':['좌석, 시트','chair, seat'],'바퀴':['휠, 캐스터','wheel, caster'],'드론':['무인비행체, 무인기','drone, UAV'],'결제':['지불, 페이','payment'],'예약':['예매, 부킹','reservation, booking'],'관광':['여행, 투어','tourism, travel'],'감귤':['귤, 밀감, 시트러스','citrus, tangerine'],'온도':['열, 가열, 냉각','temperature'],'냉각':['쿨링, 냉장','cooling'],'가열':['히터, 발열','heating'],'반려동물':['애완동물, 펫','pet'],'마스크':['안면 마스크, 호흡보호구','mask'],'신발':['신, 슈즈, 깔창','shoe, footwear'],'모자':['캡, 햇','hat, cap'],'자전거':['이륜차, 바이크','bicycle'],'킥보드':['퍼스널 모빌리티, 전동 킥보드','kickboard, scooter'],'거치대':['홀더, 받침대, 스탠드','holder, stand, mount'],'잠금':['록, 잠금장치, 체결','lock, locking'],'회전':['회동, 피벗','rotation, rotating'],'슬라이드':['미끄럼, 활주, 레일','slide, sliding'],'방수':['수밀, 방습','waterproof'],'위치':['GPS, 측위','location, position'],'무선':['블루투스, 와이파이, 통신','wireless'],'측정':['계측, 감지','measurement']};
+const STOP=new Set('상기 일측 타측 부재 부분 구성 장치 수단 방법 시스템 것 등 경우 이용 사용 문제 불편 수 있는 있다 위한 통해 및 또는 본 발명 해당 더 각 다른 같은 이러한 그 이 저 하나 적어도 복수 착용자 사용자 이용자 기존 종래 쉽게 높이 높일 줄일 크게 작게 때문 하지만 그리고 따라 이에 위해 대한 관한 위에 아래 모든 상태 형태 구조 전체 내부 외부 다양한 방식 가능 경우에 구비 적어 조각 머리 가방 손 들고 다녀 넣어 확인 자동 평소 바로 즉시 어디서나 가까운 천천히'.split(' '));
+const SUF=['으로써','에서는','으로는','이라는','하는','되는','시키는','시킨','하여','되어','에서','으로','에게','까지','부터','처럼','보다','에는','이며','이고','과의','와의','이나','하고','되고','하기','되기','하며','을','를','이','가','은','는','의','에','로','와','과','도','만','한','된','할','될','고','며'];
+function stem(w){w=w.replace(/[^가-힣A-Za-z0-9]/g,'');for(let i=0;i<2;i++){for(const x of SUF){if(w.length>=x.length+1&&w.endsWith(x)){w=w.slice(0,-x.length);break}}}if(/^[가-힣]{2,}[부식형]$/.test(w))w=w.slice(0,-1);if(!DICT[w]&&/([어아여쳐져워싸해리지야주받없으엔]|면|서)$/.test(w))return '';return w}
+function findKw(){
+  const src=[[F('title'),3,'무엇'],[F('ideaOne'),2,'무엇'],[F('field'),2,'무엇'],...S.comps.map(c=>[c.name,c.core?3:2,'어떻게']),...S.comps.map(c=>[c.role,1,'어떻게']),[F('goal'),2,'왜'],[F('effect'),1,'왜'],[F('problem'),1,'왜']];
+  const sc={};
+  src.forEach(([t,w,g])=>(t||'').split(/[\s,.;·()\/~]+/).map(stem).filter(x=>x.length>=2&&!STOP.has(x)&&!/^제?\d+$/.test(x)).forEach(x=>{const o=sc[x]||(sc[x]={s:0,g:{}});o.s+=w+(DICT[x]?1:0);o.g[g]=(o.g[g]||0)+w}));
+  const words=Object.entries(sc).map(([w,o])=>({w,s:o.s,g:Object.entries(o.g).sort((a,b)=>b[1]-a[1])[0][0]})).sort((a,b)=>b.s-a.s);
+  const titleW=[stem((F('title')||'').trim().split(/\s+/).pop()||'')];
+  words.forEach(x=>{if(titleW.includes(x.w))x.g='무엇'});
+  return words;
+}
+function drawFound(){
+  const ws=findKw();
+  if(!ws.length){$('kwFound').innerHTML='<div class="v y" style="margin-top:12px">2단계 발명 정리를 먼저 채워 주세요. 명칭과 구성요소만 있어도 찾을 수 있어요.</div>';return}
+  const have=new Set(S.kws.map(k=>(k.k||'').trim()));
+  const G=[['무엇','발명 대상. 1개 고르기'],['어떻게','핵심 구성. 1~2개 고르기'],['왜','목적·기능. 결과가 많을 때 더하기']];
+  $('kwFound').innerHTML=G.map(([g,d])=>{const a=ws.filter(x=>x.g===g).slice(0,6);if(!a.length)return '';return `<div class="kgrp"><b>${g}</b><span>${d}</span><div class="chips">${a.map((x,i)=>`<button class="chip ${have.has(x.w)?'added':''}" data-kw="${esc(x.w)}">${have.has(x.w)?'✓ ':''}${esc(x.w)}${i===0?'<small>추천</small>':''}</button>`).join('')}</div></div>`}).join('');
+}
+$('findKw').onclick=()=>{drawFound();toast('핵심 단어 후보를 찾았어요')};
+$('kwFound').addEventListener('click',e=>{const b=e.target.closest('[data-kw]');if(!b)return;const w=b.dataset.kw;const i=S.kws.findIndex(k=>(k.k||'').trim()===w);
+  if(i>=0)S.kws.splice(i,1);else{const d=DICT[w]||Object.entries(DICT).find(([k])=>w.includes(k)&&k.length>=2)?.[1]||['',''];S.kws=S.kws.filter(k=>k.k||k.s||k.e);S.kws.push({k:w,s:d[0],e:d[1]})}
+  save();drawKw();drawFound()});
+$('useEx').onclick=()=>{S.kws=[{k:'헬멧',s:'안전모, 보호모',e:'helmet'},{k:'분리',s:'결합, 탈착, 분할',e:'detachable, separable'},{k:'보관',s:'수납, 휴대, 접이',e:'storage, foldable'}];save();drawKw();toast('예시를 표에 넣었어요')};
+$('cpQ').onclick=()=>copy($('qOut').textContent);
+function drawDocs(){
+  $('docs').innerHTML=S.docs.map((d,i)=>`<div class="card" data-d="${i}"><b>선행기술 ${i+1}</b><div class="row" style="margin-top:6px"><input type="text" data-c="no" value="${esc(d.no)}" placeholder="번호 예: 10-2020-0012345" style="flex:1 1 14em" aria-label="번호"><input type="text" data-c="t" value="${esc(d.t)}" placeholder="제목" style="flex:2 1 18em" aria-label="제목"></div><input type="text" data-c="m" value="${esc(d.m)}" placeholder="핵심 내용 한 줄" style="margin-top:8px" aria-label="핵심 내용"></div>`).join('');
+}
+$('docs').addEventListener('input',e=>{const c=e.target.closest('[data-d]');if(c){S.docs[+c.dataset.d][e.target.dataset.c]=e.target.value;save();drawCmp(true)}});
+function drawCmp(headOnly){
+  const D=S.docs.map((d,i)=>({i,d})).filter(x=>x.d.no||x.d.t);
+  const t=$('cmpT');
+  if(!S.comps.length||!D.length){t.innerHTML='<tr><td class="src">2단계 구성요소와 위의 선행기술을 입력하면 비교표가 만들어져요.</td></tr>';$('diffOut').innerHTML='';return}
+  if(headOnly&&t.dataset.n==D.length+'/'+S.comps.length){return}
+  t.dataset.n=D.length+'/'+S.comps.length;
+  t.innerHTML='<thead><tr><th>내 구성요소</th>'+D.map(x=>`<th>선행 ${x.i+1}</th>`).join('')+'</tr></thead><tbody>'+S.comps.map((c,ci)=>`<tr><td><span class="code">${codeOf(ci)}</span> ${esc(c.name||'(이름 없음)')}</td>`+D.map(x=>{const v=(S.marks[ci+'-'+x.i])||'';return `<td><div class="mk" data-m="${ci}-${x.i}">${['O','△','X'].map(m=>`<button data-v="${m}" class="${v===m?'on':''}" aria-label="${m}">${m}</button>`).join('')}</div></td>`}).join('')+'</tr>').join('')+'</tbody>';
+  drawDiff();
+}
+$('cmpT').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const k=b.parentElement.dataset.m;S.marks[k]=S.marks[k]===b.dataset.v?'':b.dataset.v;save();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',S.marks[k]===x.dataset.v));drawDiff()});
+function diffs(){
+  const D=S.docs.map((d,i)=>i).filter(i=>S.docs[i].no||S.docs[i].t);
+  return S.comps.map((c,ci)=>({c,ci,all:D.every(i=>(S.marks[ci+'-'+i]||'')!==''),novel:D.length&&D.every(i=>['X','△'].includes(S.marks[ci+'-'+i]))}));
+}
+function drawDiff(){
+  const r=diffs(),n=r.filter(x=>x.novel),filled=r.every(x=>x.all);
+  let h='';
+  if(!filled)h='<div class="v y">모든 칸에 O/△/X를 표시하면 차별점이 나와요.</div>';
+  else if(n.length)h=`<div class="v g"><b>내 차별점: ${n.map(x=>esc(x.c.name)).join(', ')}</b><br>이 구성요소는 모든 선행기술에 없거나 다릅니다. 청구항 1에 꼭 넣고 효과와 연결해 설명하세요.</div>`;
+  else h='<div class="v r"><b>모든 구성요소가 선행기술에 있어요</b><br>이대로는 거절될 가능성이 큽니다. 새로운 구조나 기능을 더하거나 범위를 좁혀 보세요. 멘토를 불러 주세요.</div>';
+  $('diffOut').innerHTML=h;
+}
+
+/* 4 spec */
+function auto(){
+  const t=T(),cs=S.comps.filter(c=>c.name),core=cs.filter(c=>c.core),D=S.docs.filter(d=>d.no||d.t),nov=diffs().filter(x=>x.novel).map(x=>x.c.name);
+  const el=c=>((c.role?c.role+' ':'')+c.name).trim();
+  const list=a=>a.map(el).join('; ');
+  const fig=S.figs.map((f,i)=>`도 ${dn(i+1)} 본 발명의 일 실시예에 따른 ${j(t,'의','의')} ${f.d||'○○'}이다.`.replace(`${t}의 ${t}`,t));
+  const claims=[];
+  if(core.length){claims.push(`【청구항 1】\n${list(core.slice(0,-1))}${core.length>1?'; 및 ':''}${el(core[core.length-1])}${pp(core[core.length-1].name,'을','를')} 포함하는 ${t}.`)}
+  cs.filter(c=>!c.core).forEach(c=>claims.push(`【청구항 ${claims.length+1}】\n제1항에 있어서,\n${el(c)}${pp(c.name,'을','를')} 더 포함하는 ${t}.`));
+  cs.filter(c=>c.core&&c.link).forEach(c=>claims.push(`【청구항 ${claims.length+1}】\n제1항에 있어서,\n상기 ${j(c.name,'은','는')} ${c.link.replace(/\.$/,'')} 것을 특징으로 하는 ${t}.`));
+  if(S.f.method==='1'&&core.length>=2){const L='abcdefghij';claims.push(`【청구항 ${claims.length+1}】\n${j(t,'을','를')} 이용한 방법으로서,\n`+core.map((c,i)=>`(${L[i]}) ${j(c.name,'이','가')} ${(c.role||'○○하는').replace(/\s*$/,'')} 단계`).join(';\n')+`\n를 포함하는 방법.`)}
+  const means=core.length?`상기 과제를 해결하기 위한 본 발명의 일 실시예에 따른 ${j(t,'은','는')} ${list(core)}${pp(core[core.length-1].name,'을','를')} 포함한다.`:'';
+  return {
+    title:F('title'),
+    field:F('field')?`본 발명은 ${F('field')}에 관한 것으로, 보다 상세하게는 ${F('goal')?F('goal').replace(/\.$/,'')+'에':j(t,'에','에')} 관한 것이다.`:'',
+    bg:[F('situation'),F('problem'),D.length?`이와 관련하여 ${D.map(d=>d.t||d.no).join(', ')} 등이 알려져 있으나, 위와 같은 문제를 해결하지 못하고 있다.`:''].filter(Boolean).join('\n'),
+    prior:D.map((d,i)=>`(특허문헌 ${i+1}) ${d.no||''}${d.t?' ('+d.t+')':''}`).join('\n'),
+    goal:F('goal')?`본 발명은 상기와 같은 문제점을 해결하기 위한 것으로, ${F('goal').replace(/\.$/,'')}${pp(F('goal').replace(/\.$/,''),'을','를')} 제공하는 것을 목적으로 한다.`:'',
+    means,
+    effect:F('effect')?`본 발명의 일 실시예에 따르면, ${F('effect')}`:'',
+    figs:fig.join('\n'),
+    detail:[cs.length?`이하, 첨부된 도면을 참조하여 본 발명의 실시예를 상세히 설명한다.\n도 1을 참조하면, 본 발명의 일 실시예에 따른 ${t}(100)은 ${cs.map((c,i)=>`${c.name}(${codeOf(S.comps.indexOf(c))})`).join(', ')}을 포함할 수 있다.`:'',
+      ...cs.map(c=>`${c.name}(${codeOf(S.comps.indexOf(c))})${has(c.name)?'은':'는'} ${c.role?c.role.replace(/는$/,'는 구성')+'이다.':'○○하는 구성이다.'}${c.link?' 상기 '+j(c.name,'은','는')+' '+c.link.replace(/\.$/,'')+' 것일 수 있다.':''}`),
+      nov.length?`특히, ${nov.join(', ')}${pp(nov[nov.length-1],'은','는')} 종래 기술과 구별되는 구성으로서, ${F('effect')||'○○ 효과를 제공한다.'}`:'',
+      F('variants')?`한편, ${F('variants')}`:''].filter(Boolean).join('\n'),
+    codes:[`100: ${t}`,...cs.map(c=>`${codeOf(S.comps.indexOf(c))}: ${c.name}`)].join('\n'),
+    claims:claims.join('\n\n'),
+    abs:(means||F('title'))?`본 발명은 ${j(t,'에','에')} 관한 것으로, ${core.length?list(core)+pp(core[core.length-1].name,'을','를')+' 포함한다.':''} ${F('effect')?'이에 따라 '+F('effect'):''}`.replace(/\s+/g,' ').trim():'',
+    rep:S.figs.length?'도 1':''
+  };
+}
+const val=(A,k)=>S.ov[k]!=null?S.ov[k]:A[k];
+const FEE={app:46000,exam:166000,claim:51000};
+const won=n=>Math.round(n/100)*100;
+function costTxt(v){const n=(String(v).match(/【청구항\s*\d+】/g)||[]).length;if(!n)return '';const ex=FEE.exam+FEE.claim*n;
+  return `청구항 ${n}개 · 나중에 심사청구할 때 약 ${won(ex).toLocaleString()}원(감면 전), 청년 85% 감면 시 약 ${won(ex*.15).toLocaleString()}원 <span class="src">(2026년 기준)</span>${n>10?' · 청구항이 많아 비용이 커요. 핵심 위주로 줄여 보세요':''}`}
+function hazards(txt){return HZ.filter(([r])=>r.test(txt)).map(([r,m])=>`<li><b>“${esc(txt.match(r)[0].trim())}”</b> ${m}</li>`).join('')}
+function drawSecs(){
+  const A=auto();
+  $('secs').innerHTML=SECS.map(([k,n])=>{const v=val(A,k)||'';const ov=S.ov[k]!=null;
+    return `<div class="sec" data-k="${k}"><div class="hd"><b>【${n}】</b><div class="row">${ov?`<button class="btn ghost sm" data-re="${k}">자동 초안으로</button>`:''}<button class="btn sm" data-cp="${k}">복사</button></div></div><textarea data-sec="${k}" placeholder="앞 단계를 채우면 자동으로 작성돼요" aria-label="${n}">${esc(v)}</textarea>${k==='abs'?`<div class="cnt" data-cnt>${v.length}자 / 400자 이내 권장 <span class="est">기준 확인 필요</span></div>`:''}${k==='claims'?`<label class="check" style="border:0;padding:8px 0 0"><input type="checkbox" id="mth" ${S.f.method==='1'?'checked':''}><div><b>방법 청구항도 만들기</b><span>앱·서버·공정처럼 “순서대로 일어나는 동작”이 핵심인 발명에 추천합니다. 핵심 구성의 “하는 일”이 단계가 되니, 생성된 뒤 “읽는 단계”, “반환하는 단계”처럼 동작 위주로 다듬으세요.</span></div></label><div class="cost" data-cost>${costTxt(v)}</div><ul class="hz" data-hz>${hazards(v)}</ul>`:''}${ov&&S.ovb&&S.ovb[k]!=null&&S.ovb[k]!==(A[k]||'')?'<div class="stale">앞 단계 내용이 바뀌었어요. “자동 초안으로”를 누르면 새 내용이 반영돼요(고친 내용은 사라져요).</div>':''}</div>`}).join('');
+  drawSheet();
+}
+$('secs').addEventListener('input',e=>{const k=e.target.dataset.sec;if(!k)return;S.ovb=S.ovb||{};if(S.ov[k]==null)S.ovb[k]=auto()[k]||'';S.ov[k]=e.target.value;save();const box=e.target.parentElement;
+  if(k==='abs'){const c=box.querySelector('[data-cnt]');c.firstChild.textContent=e.target.value.length+'자 / 400자 이내 권장 ';c.classList.toggle('over',e.target.value.length>400)}
+  if(k==='claims'){box.querySelector('[data-hz]').innerHTML=hazards(e.target.value);box.querySelector('[data-cost]').innerHTML=costTxt(e.target.value)}
+  if(!box.querySelector('[data-re]')){const b=document.createElement('button');b.className='btn ghost sm';b.dataset.re=k;b.textContent='자동 초안으로';box.querySelector('.hd .row').prepend(b)}
+  drawSheet()});
+$('secs').addEventListener('change',e=>{if(e.target.id==='mth'){S.f.method=e.target.checked?'1':'';save();drawSecs()}});
+$('secs').addEventListener('click',e=>{const r=e.target.dataset.re,c=e.target.dataset.cp;if(r){delete S.ov[r];if(S.ovb)delete S.ovb[r];save();drawSecs()}if(c)copy(val(auto(),c)||'')});
+function fullText(){const A=auto();return SECS.map(([k,n])=>`【${n}】\n${val(A,k)||''}`).join('\n\n')}
+function drawSheet(){
+  const A=auto();
+  const im=S.figs.map((f,i)=>f.img?`<figure><img src="${f.img}" alt="도 ${i+1}"><figcaption>【도 ${i+1}】</figcaption></figure>`:'').join('');
+  $('sheet').innerHTML='<p class="doc">명 세 서</p>'+SECS.map(([k,n])=>{const v=val(A,k);return `<h4>【${n}】</h4><p class="${v?'':'ph'}">${v?esc(v):'아직 비어 있어요'}</p>`}).join('')+(im?`<h4>【도면】</h4><div class="figs">${im}</div>`:'');
+}
+$('cpAll').onclick=()=>copy(fullText());
+$('dlTxt').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fullText()],{type:'text/plain;charset=utf-8'}));a.download=(F('title')||'명세서')+'_초안.txt';document.body.appendChild(a);a.click();a.remove();toast('저장을 시작했어요')}catch(e){toast('저장이 막혀 있어요. 전체 복사를 쓰세요')}};
+$('prt').onclick=()=>{try{window.print()}catch(e){}};
+
+/* 5 submit */
+function drawSub(){
+  $('subSteps').innerHTML=SUB.map(([b,s],i)=>`<li><b>${b}</b><span>${s}</span><input type="checkbox" data-sb="${i}" ${S.sub[i]?'checked':''} aria-label="${b} 완료"></li>`).join('');
+}
+$('subSteps').addEventListener('change',e=>{const i=e.target.dataset.sb;if(i!==undefined){S.sub[i]=e.target.checked;save();drawChk()}});
+
+/* 6 dates */
+function drawDates(){
+  const d=S.f.appDate;
+  if(!d){$('dates').innerHTML='<div><b>—</b><span>5단계에서 출원일을 넣어 주세요</span></div>';return}
+  const [Y,M,Dd]=d.split('-').map(Number);
+  const addM=m=>{const y=Y+Math.floor((M-1+m)/12),mo=(M-1+m)%12;const last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(Dd,last))};
+  const W='일월화수목금토';
+  const fmt=x=>`${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,'0')}.${String(x.getDate()).padStart(2,'0')}(${W[x.getDay()]})`;
+  const due=(m,l)=>{const x=addM(m);let note='';if(x.getDay()===6||x.getDay()===0){const y=new Date(x);while(y.getDay()===6||y.getDay()===0)y.setDate(y.getDate()+1);note=`<br>주말이라 ${fmt(y)}까지 연장. 공휴일도 같아요`}return [fmt(x),l+note]};
+  $('dates').innerHTML=[[fmt(new Date(Y,M-1,Dd)),'출원일'],due(12,'국내우선권 보완 출원 마감(1년)'),[fmt(addM(18)),'출원공개 무렵(1년 6개월)'],due(36,'심사청구 마감(3년)')].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')+
+  '<p class="src" style="grid-column:1/-1;margin:0">특허법 제14조(기간의 계산: 첫날 불산입, 마지막 날이 토요일·공휴일이면 다음 날까지) 기준입니다. 마감일에 몰리지 않게 1주일 이상 여유를 두세요. <span class="est">공휴일은 따로 확인</span></p>';
+}
+
+/* tools */
+$('bSave').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=(F('title')||'가이드북')+'_작업.json';document.body.appendChild(a);a.click();a.remove();toast('저장을 시작했어요')}catch(e){toast('이 화면에서는 저장이 막혀 있어요')}};
+$('bLoad').onclick=()=>$('fLoad').click();
+$('fLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=Object.assign(S,JSON.parse(t));save();boot();toast('불러왔어요')}catch(x){toast('가이드북 파일이 아니에요')}})};
+let armed=0;$('bReset').onclick=e=>{if(Date.now()-armed>3000){armed=Date.now();e.target.textContent='한 번 더 누르면 지워져요';setTimeout(()=>e.target.textContent='모두 지우기',3000);return}
+  S={step:0,f:{},prep:{},qa:{},comps:[],figs:[],kws:[],docs:[{},{},{}],marks:{},sub:{},mentor:{},ov:{},ovb:{},rt:{}};try{localStorage.removeItem('pwb-student')}catch(x){}save();boot();e.target.textContent='모두 지우기';toast('모두 지웠어요')};
+const EX=[
+{f:{ideaOne:'두 조각으로 나뉘어 겹쳐 보관할 수 있는 헬멧',title:'결합식 헬멧',field:'안전모',situation:'자전거나 전동킥보드 이용자는 헬멧을 착용해야 하지만, 헬멧은 부피가 커서 가방에 넣어 다니기 어렵다.',problem:'이에 따라 이동 후 헬멧을 손에 들고 다녀야 하는 불편이 있어 착용률이 낮아지는 문제가 있다.',goal:'보관 시 부피를 줄일 수 있는 결합식 헬멧',effect:'헬멧을 두 부재로 나누어 겹쳐 보관할 수 있어 휴대가 쉬워지고 착용률을 높일 수 있다.',variants:'결합부는 자석, 버클, 슬라이드 레일 등 다양한 방식으로 구성될 수 있으며, 제1 헬멧 부재와 제2 헬멧 부재는 일체로 성형될 수도 있다.'},
+ comps:[{name:'제1 헬멧 부재',role:'착용자 머리의 일측을 감싸는',link:'',core:true},{name:'제2 헬멧 부재',role:'착용자 머리의 타측을 감싸는',link:'상기 결합부에 의해 상기 제1 헬멧 부재와 결합되는',core:true},{name:'결합부',role:'상기 제1 헬멧 부재와 상기 제2 헬멧 부재를 결합시키는',link:'',core:true},{name:'턱끈',role:'적어도 하나 구비되어 착용자의 턱에 걸리는',link:'',core:false}],
+ figs:['결합된 상태를 나타낸 사시도','분리된 상태를 나타낸 분해 사시도','겹쳐서 보관하는 상태를 나타낸 측면도'],
+ kws:[{k:'헬멧',s:'안전모, 보호모',e:'helmet'},{k:'분리',s:'결합, 탈착, 분할',e:'detachable, separable'}],
+ docs:[{no:'(예시) 10-2019-0000001',t:'접이식 안전모',m:'헬멧을 띠 형태로 접는 구조'},{no:'(예시) 10-2021-0000002',t:'자석 결합 헬멧 커버',m:'헬멧 외부에 커버를 자석으로 부착'},{}],
+ marks:{'0-0':'△','0-1':'O','1-0':'△','1-1':'X','2-0':'X','2-1':'△','3-0':'O','3-1':'O'},
+ qa:{tech:'예',make:'예',pub:'아니오',easy:'모름',shape:'아니오',brand:'아니오',struct:'예',team:'아니오'}},
+{f:{ideaOne:'관광지 다회용 컵을 반납함에 넣으면 컵을 자동으로 확인하고 보증금을 바로 돌려주는 시스템',title:'다회용 컵 반납 확인 시스템',field:'다회용 용기 회수 시스템',situation:'관광지 카페는 일회용 컵을 줄이기 위해 보증금을 받고 다회용 컵을 제공하지만, 반납은 매장 직원이 직접 확인해야 한다.',problem:'관광객은 매장이 문을 닫았거나 다른 지역으로 이동하면 반납이 어렵고, 직원은 컵 확인과 보증금 반환에 시간을 쓰게 되어 회수율이 낮아지는 문제가 있다.',goal:'매장과 관계없이 컵을 반납하고 보증금을 자동으로 돌려받을 수 있는 다회용 컵 반납 확인 시스템',effect:'관광객은 가까운 반납함 어디서나 컵을 반납하고 보증금을 즉시 돌려받을 수 있어 회수율이 높아지고, 매장의 확인 업무가 줄어든다.',variants:'식별 코드는 QR 코드, RFID 태그, NFC 태그 등으로 구성될 수 있으며, 보증금은 계좌, 간편결제 포인트, 지역화폐 등으로 반환될 수 있다.'},
+ comps:[{name:'식별 코드',role:'각 다회용 컵에 부착되어 컵을 구별하는',link:'',core:true},{name:'반납함',role:'상기 컵이 투입되는 투입구를 구비하는',link:'',core:true},{name:'인식부',role:'상기 반납함에 구비되어 투입된 컵의 상기 식별 코드를 읽는',link:'',core:true},{name:'관리 서버',role:'상기 인식부로부터 받은 식별 코드로 대여 기록을 조회하여 보증금 반환을 처리하는',link:'',core:true},{name:'세척 상태 감지부',role:'투입된 컵에 남은 음료를 감지하는',link:'',core:false}],
+ figs:['시스템의 전체 구성을 나타낸 블록도','반납함의 사시도','컵 반납과 보증금 반환 과정을 나타낸 순서도'],
+ kws:[{k:'다회용 컵',s:'다회용기, 재사용 컵, 텀블러',e:'reusable cup'},{k:'반납',s:'회수, 수거, 반환',e:'return, collection'},{k:'보증금',s:'디파짓, 환급',e:'deposit, refund'}],
+ docs:[{no:'(예시) 10-2021-0000101',t:'다회용 컵 무인 회수기',m:'컵 바코드를 읽어 회수하는 장치'},{no:'(예시) 10-2022-0000202',t:'용기 보증금 반환 방법',m:'앱으로 반납 사진을 올리면 보증금 반환'},{}],
+ marks:{'0-0':'O','0-1':'△','1-0':'O','1-1':'X','2-0':'O','2-1':'X','3-0':'△','3-1':'O','4-0':'X','4-1':'X'},
+ qa:{tech:'예',make:'예',pub:'아니오',easy:'모름',shape:'아니오',brand:'아니오',struct:'아니오',team:'예'}},
+{f:{ideaOne:'평소엔 접어서 들고 다니고, 바닥을 열면 따지 않은 귤이 상하지 않게 컨테이너로 바로 옮길 수 있는 감귤 수확 바구니',title:'접이식 감귤 수확 바구니',field:'농산물 수확 용구',situation:'감귤 농가는 수확한 귤을 어깨에 멘 바구니에 담았다가 컨테이너로 옮겨 담는다.',problem:'바구니를 기울여 쏟으면 귤이 부딪혀 상처가 나고, 바구니는 부피가 커서 이동과 보관이 불편하다.',goal:'귤에 충격을 주지 않고 옮겨 담을 수 있으며 접어서 보관할 수 있는 감귤 수확 바구니',effect:'배출구를 열어 귤을 천천히 내려보낼 수 있어 상처가 줄고, 측벽을 접어 부피를 줄일 수 있어 이동과 보관이 쉬워진다.',variants:'측벽은 주름 구조, 겹침 구조, 탄성 소재 등으로 구성될 수 있고, 배출구는 지퍼, 끈 조임, 덮개 등으로 개폐될 수 있다.'},
+ comps:[{name:'바닥판',role:'수확물이 놓이는',link:'',core:true},{name:'측벽',role:'상기 바닥판의 둘레에 결합되어 높이 방향으로 접히는',link:'',core:true},{name:'배출구',role:'상기 바닥판에 형성되어 수확물을 내려보내는',link:'',core:true},{name:'개폐부',role:'상기 배출구를 열고 닫는',link:'',core:true},{name:'멜빵',role:'상기 측벽에 결합되어 착용자의 어깨에 걸리는',link:'',core:false}],
+ figs:['바구니를 펼친 상태의 사시도','바구니를 접은 상태의 측면도','배출구를 연 상태의 저면도'],
+ kws:[{k:'수확',s:'채집, 따기',e:'harvest'},{k:'바구니',s:'용기, 망태, 수확통',e:'basket'},{k:'접이',s:'폴딩, 접철',e:'foldable'}],
+ docs:[{no:'(예시) 20-2018-0000301',t:'과일 수확용 앞치마 바구니',m:'바닥 끈을 풀어 과일을 내리는 천 바구니'},{no:'(예시) 10-2020-0000402',t:'접이식 농산물 상자',m:'측면이 안쪽으로 접히는 플라스틱 상자'},{}],
+ marks:{'0-0':'O','0-1':'O','1-0':'X','1-1':'O','2-0':'O','2-1':'X','3-0':'△','3-1':'X','4-0':'O','4-1':'X'},
+ qa:{tech:'예',make:'예',pub:'아니오',easy:'예',shape:'아니오',brand:'아니오',struct:'예',team:'아니오'}}];
+$('bEx').onclick=()=>{const e=EX[+$('exSel').value||0];
+  S.f=Object.assign({},S.f,e.f);S.comps=JSON.parse(JSON.stringify(e.comps));S.figs=e.figs.map(d=>({d}));S.kws=JSON.parse(JSON.stringify(e.kws));S.docs=JSON.parse(JSON.stringify(e.docs));S.marks=Object.assign({},e.marks);S.qa=Object.assign({},e.qa);S.rt={};
+  S.ov={};S.ovb={};save();boot();toast('예시를 채웠어요. 선행기술 번호는 가상입니다');
+};
+
+function drawChk(){
+  const R=redTeam(),hi=R.filter(r=>r.lv==='h').length,nCl=(String(val(auto(),'claims')||'').match(/【청구항\s*\d+】/g)||[]).length,sub=SUB.filter((_,i)=>S.sub[i]).length;
+  const row=(k,v)=>`<span>${k}</span><b>${v}</b>`;
+  $('chk').innerHTML='<div class="chk">'+row('발명의 명칭',esc(S.f.title||'—'))+row('출원번호',esc(S.f.appNo||'미입력'))+row('출원일',esc(S.f.appDate||'미입력'))+
+  row('단계별 멘토 확인',`<span class="dots">${STEPS.map((_,i)=>`<i class="${S.mentor[i]?'on':''}" title="${i}단계"></i>`).join('')}</span>`)+row('제출 체크',`${sub} / ${SUB.length}`)+row('청구항 수',nCl+'개')+row('레드팀 높은 위험',hi?`<span style="color:var(--red)">${hi}건</span>`:'0건')+(canSend?row('선생님께 제출',S.lastSubmit?esc(S.lastSubmit):'<span style="color:var(--amber)">아직 안 함</span>'):'')+'</div>'+
+  (S.f.appNo?'':'<div class="v y" style="margin-top:12px">출원번호를 아직 적지 않았어요. 제출 후 바로 적어 주세요.</div>');
+}
+function renderStep(){if(S.step===5)drawChk();if(S.step===3){drawDocs();drawCmp()}if(S.step===4)drawSecs();if(S.step===6)drawDates()}
+function boot(){try{if(matchMedia('(max-width:860px)').matches)$('toolsBox').open=false}catch(e){}$('rtOut').innerHTML='';document.querySelectorAll('[data-k]').forEach(el=>el.value=S.f[el.dataset.k]||'');$('age').value=S.f.age||'';drawPrep();drawFee();drawQs();drawComps();drawFigs();drawKw();drawDocs();drawCmp();drawSub();drawDates();drawNav();renderStep()}
+function gateCheck(){let seen='';try{seen=sessionStorage.getItem('pwb-seen')||''}catch(e){}
+  const has=S.f.owner||S.f.title||S.f.ideaOne||S.comps.length;if(seen)return;if(!has){try{sessionStorage.setItem('pwb-seen','1')}catch(e){}return}
+  $('gateWho').textContent=`${S.f.owner?S.f.owner+' 님의 ':''}작업${S.f.title?' “'+S.f.title+'”':''}이 저장되어 있어요.`;$('gate').hidden=false}
+const seen=()=>{try{sessionStorage.setItem('pwb-seen','1')}catch(e){}$('gate').hidden=true};
+$('gateGo').onclick=seen;
+$('gateNew').onclick=()=>{S={step:0,f:{},prep:{},qa:{},comps:[],figs:[],kws:[],docs:[{},{},{}],marks:{},sub:{},mentor:{},ov:{},ovb:{},rt:{}};try{localStorage.removeItem('pwb-student')}catch(x){}save();boot();seen();toast('새로 시작합니다')};
+let inFrame=true;try{inFrame=window.top!==window.self}catch(e){}
+if(inFrame||/claude/i.test(location.hostname)||window.claude){['bSave','dlTxt','prt'].forEach(id=>$(id).hidden=true);document.querySelector('.tools small').textContent='입력한 내용은 이 브라우저에 자동 저장됩니다. 명세서는 “전체 복사”로 옮기세요.'}
+
+/* submit to teacher (Netlify) */
+const canSend=!(inFrame||/claude/i.test(location.hostname)||window.claude)&&/^https?:$/.test(location.protocol);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function cid(){let c=lsGet('pwb-cid');if(!c||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c)){c=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,ch=>{const r=Math.random()*16|0;return (ch==='x'?r:(r&3|8)).toString(16)});lsSet('pwb-cid',c)}return c}
+function stu(){try{const v=JSON.parse(lsGet('pwb-student')||'null');return v&&v.name&&v.univ?v:null}catch(e){return null}}
+function payload(kind){
+  const A=auto(),R=redTeam(),claims=val(A,'claims')||'';
+  const st=JSON.parse(JSON.stringify(S));(st.figs||[]).forEach(f=>{delete f.img});
+  const p={kind,clientId:cid(),student:stu()||{name:'',univ:'',team:''},step:S.step,mentorStep:kind==='mentor'?S.step:undefined,
+    title:F('title'),ideaOne:F('ideaOne'),
+    fields:{field:F('field'),situation:F('situation'),problem:F('problem'),goal:F('goal'),effect:F('effect'),variants:F('variants')},
+    qa:S.qa,verdict:[...$('verdict').querySelectorAll('b')].map(b=>b.textContent),
+    redteam:{high:R.filter(r=>r.lv==='h').length,mid:R.filter(r=>r.lv==='m').length,items:R.filter(r=>r.lv!=='l').map(r=>({id:r.id,who:r.who,lv:r.lv,atk:r.atk,def:(S.rt||{})[r.id]||''}))},
+    comps:S.comps.map((c,i)=>({code:codeOf(i),name:c.name||'',role:c.role||'',link:c.link||'',core:!!c.core})),
+    figs:S.figs.map(f=>f.d||''),keywords:S.kws,query:$('qOut').textContent,docs:S.docs,marks:S.marks,diff:$('diffOut').textContent,
+    claims,abstract:val(A,'abs')||'',claimCount:(claims.match(/【청구항\s*\d+】/g)||[]).length,
+    appNo:F('appNo'),appDate:F('appDate'),mentor:S.mentor,subDone:SUB.filter((_,i)=>S.sub[i]).length,
+    spec:fullText(),state:JSON.stringify(st),clientTime:new Date().toISOString()};
+  let b=JSON.stringify(p);if(b.length>180000){p.state='';b=JSON.stringify(p)}if(b.length>180000){p.spec='';b=JSON.stringify(p)}
+  return b}
+async function post(kind){const r=await fetch('/api/submit',{method:'POST',headers:{'content-type':'application/json'},body:payload(kind)});let j={};try{j=await r.json()}catch(e){}return {status:r.status,j}}
+const hhmm=()=>{const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+let sending=false;
+async function sendNow(){if(sending)return;sending=true;const bs=[$('sendBtn'),$('bSend')];bs.forEach(b=>b.disabled=true);$('sendInfo').textContent='보내는 중…';$('sendInfo').className='sendinfo';
+  try{const {status,j}=await post('student');
+    if(status===200&&j.ok){S.lastSubmit=hhmm();save();$('sendInfo').textContent=`제출 완료 · ${S.lastSubmit}`;$('sendInfo').className='sendinfo ok';toast(`제출했어요 (${S.lastSubmit})`);if(S.step===5)drawChk()}
+    else if(status===429){$('sendInfo').textContent='방금 제출했어요. 10초 뒤에 다시 눌러 주세요.';toast('잠시 뒤에 다시 눌러 주세요')}
+    else{$('sendInfo').textContent='제출하지 못했어요. 다시 눌러 주세요.';toast('제출하지 못했어요. 다시 눌러 주세요')}}
+  catch(e){$('sendInfo').textContent='제출하지 못했어요. 와이파이를 확인하고 다시 눌러 주세요.';toast('제출하지 못했어요. 와이파이를 확인해 주세요')}
+  finally{sending=false;bs.forEach(b=>b.disabled=false)}}
+function openSub(){const v=stu()||{};$('sName').value=v.name||'';$('sUniv').value=v.univ||'';$('sTeam').value=v.team||'';$('sAgree').checked=!!v.name;$('sErr').textContent='';$('subM').hidden=false;$('sName').focus()}
+function askSend(){if(stu())sendNow();else openSub()}
+$('sGo').onclick=()=>{const name=$('sName').value.trim(),univ=$('sUniv').value,team=$('sTeam').value.trim();
+  if(name.length<2){$('sErr').textContent='이름을 2글자 이상 적어 주세요.';return}
+  if(!univ){$('sErr').textContent='대학을 골라 주세요.';return}
+  if(!$('sAgree').checked){$('sErr').textContent='개인정보 수집·이용에 동의해야 제출할 수 있어요.';return}
+  lsSet('pwb-student',JSON.stringify({name,univ,team}));$('subM').hidden=true;sendNow()};
+$('sX').onclick=()=>{$('subM').hidden=true};
+$('subM').addEventListener('keydown',e=>{if(e.key==='Escape')$('subM').hidden=true});
+$('sendBtn').onclick=askSend;$('bSend').onclick=askSend;$('sWho').onclick=openSub;
+function mentorSend(){if(!canSend)return;post('mentor').catch(()=>{})}
+if(canSend){$('sendBox').hidden=false;$('bSend').hidden=false;if(S.lastSubmit){$('sendInfo').textContent=`마지막 제출 · ${S.lastSubmit}`;$('sendInfo').className='sendinfo ok'}}
+boot();gateCheck();
+}
+</script>
+</html>
