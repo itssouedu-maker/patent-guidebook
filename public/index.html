@@ -775,7 +775,7 @@ function drawChk(){
   const R=redTeam(),hi=R.filter(r=>r.lv==='h').length,nCl=(String(val(auto(),'claims')||'').match(/【청구항\s*\d+】/g)||[]).length,sub=SUB.filter((_,i)=>S.sub[i]).length;
   const row=(k,v)=>`<span>${k}</span><b>${v}</b>`;
   $('chk').innerHTML='<div class="chk">'+row('발명의 명칭',esc(S.f.title||'—'))+row('출원번호',esc(S.f.appNo||'미입력'))+row('출원일',esc(S.f.appDate||'미입력'))+
-  row('단계별 멘토 확인',`<span class="dots">${STEPS.map((_,i)=>`<i class="${S.mentor[i]?'on':''}" title="${i}단계"></i>`).join('')}</span>`)+row('제출 체크',`${sub} / ${SUB.length}`)+row('청구항 수',nCl+'개')+row('레드팀 높은 위험',hi?`<span style="color:var(--red)">${hi}건</span>`:'0건')+(canSend?row('선생님께 제출',S.lastSubmit?esc(S.lastSubmit):'<span style="color:var(--amber)">아직 안 함</span>'):'')+'</div>'+
+  row('단계별 멘토 확인',`<span class="dots">${STEPS.map((_,i)=>`<i class="${S.mentor[i]?'on':''}" title="${i}단계"></i>`).join('')}</span>`)+row('제출 체크',`${sub} / ${SUB.length}`)+row('청구항 수',nCl+'개')+row('레드팀 높은 위험',hi?`<span style="color:var(--red)">${hi}건</span>`:'0건')+(canSend?row('선생님께 제출',S.lastSubmit?esc(S.lastSubmit)+(S.lastSig&&S.lastSig!==sig()?' <span style="color:var(--amber)">· 이후 수정함, 다시 제출하세요</span>':''):'<span style="color:var(--amber)">아직 안 함</span>'):'')+'</div>'+
   (S.f.appNo?'':'<div class="v y" style="margin-top:12px">출원번호를 아직 적지 않았어요. 제출 후 바로 적어 주세요.</div>');
 }
 function renderStep(){if(S.step===5)drawChk();if(S.step===3){drawDocs();drawCmp()}if(S.step===4)drawSecs();if(S.step===6)drawDates()}
@@ -810,18 +810,20 @@ function payload(kind){
     spec:fullText(),state:JSON.stringify(st),clientTime:new Date().toISOString()};
   let b=JSON.stringify(p);if(b.length>180000){p.state='';b=JSON.stringify(p)}if(b.length>180000){p.spec='';b=JSON.stringify(p)}
   return b}
-async function post(kind){const r=await fetch('/api/submit',{method:'POST',headers:{'content-type':'application/json'},body:payload(kind)});let j={};try{j=await r.json()}catch(e){}return {status:r.status,j}}
+async function post(kind){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),15000);let r;try{r=await fetch('/api/submit',{method:'POST',headers:{'content-type':'application/json'},body:payload(kind),signal:ac.signal})}finally{clearTimeout(to)}let j={};try{j=await r.json()}catch(e){}return {status:r.status,j}}
 const hhmm=()=>{const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 let sending=false;
 async function sendNow(){if(sending)return;sending=true;const bs=[$('sendBtn'),$('bSend')];bs.forEach(b=>b.disabled=true);$('sendInfo').textContent='보내는 중…';$('sendInfo').className='sendinfo';
   try{const {status,j}=await post('student');
-    if(status===200&&j.ok){S.lastSubmit=hhmm();save();$('sendInfo').textContent=`제출 완료 · ${S.lastSubmit}`;$('sendInfo').className='sendinfo ok';toast(`제출했어요 (${S.lastSubmit})`);if(S.step===5)drawChk()}
+    if(status===200&&j.ok){S.lastSubmit=hhmm();S.lastSig=sig();save();$('sendInfo').textContent=`제출 완료 · ${S.lastSubmit}`;$('sendInfo').className='sendinfo ok';toast(`제출했어요 (${S.lastSubmit})`);if(S.step===5)drawChk()}
     else if(status===429){$('sendInfo').textContent='방금 제출했어요. 10초 뒤에 다시 눌러 주세요.';toast('잠시 뒤에 다시 눌러 주세요')}
     else{$('sendInfo').textContent='제출하지 못했어요. 다시 눌러 주세요.';toast('제출하지 못했어요. 다시 눌러 주세요')}}
   catch(e){$('sendInfo').textContent='제출하지 못했어요. 와이파이를 확인하고 다시 눌러 주세요.';toast('제출하지 못했어요. 와이파이를 확인해 주세요')}
   finally{sending=false;bs.forEach(b=>b.disabled=false)}}
 function openSub(){const v=stu()||{};$('sName').value=v.name||'';$('sUniv').value=v.univ||'';$('sTeam').value=v.team||'';$('sAgree').checked=!!v.name;$('sErr').textContent='';$('subM').hidden=false;$('sName').focus()}
-function askSend(){if(stu())sendNow();else openSub()}
+const sig=()=>{const t=JSON.stringify([S.f,S.comps,S.kws,S.docs,S.marks,S.ov,S.rt,S.qa,S.mentor,S.sub,(S.figs||[]).map(f=>f.d)]);let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return String(h)};
+function askSend(){if(!F('title')&&!F('ideaOne')&&!S.comps.some(c=>c.name)){toast('아직 작성한 내용이 없어요. 아이디어나 발명의 명칭부터 적어 주세요');$('sendInfo').textContent='작성한 내용이 없어 제출하지 않았어요.';$('sendInfo').className='sendinfo';return}
+  if(stu())sendNow();else openSub()}
 $('sGo').onclick=()=>{const name=$('sName').value.trim(),univ=$('sUniv').value,team=$('sTeam').value.trim();
   if(name.length<2){$('sErr').textContent='이름을 2글자 이상 적어 주세요.';return}
   if(!univ){$('sErr').textContent='대학을 골라 주세요.';return}

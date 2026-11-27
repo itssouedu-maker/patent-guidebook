@@ -140,6 +140,7 @@ $('lf').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textCon
 function logout(msg){token='';try{sessionStorage.removeItem('pwb-admin')}catch(e){}clearInterval(timer);items=[];$('app').hidden=true;$('out').hidden=true;$('login').hidden=false;closeDr();if(msg)$('lerr').textContent=msg}
 $('out').onclick=()=>logout();
 
+function fillNames(){const byCid={};items.forEach(x=>{const s=x.student||{};if(s.name&&!byCid[x.clientId])byCid[x.clientId]=s});items.forEach(x=>{const s=x.student||{};if(!s.name&&byCid[x.clientId]){x.student={...byCid[x.clientId]};x._filled=true}})}
 async function load(incremental){
   $('st').textContent='불러오는 중…';
   try{const {status,j}=await api('/api/admin-list'+(incremental&&lastNow?'?since='+encodeURIComponent(lastNow):''));
@@ -148,7 +149,7 @@ async function load(incremental){
     if(incremental){const have=new Set(items.map(x=>x.id));const add=j.items.filter(x=>!have.has(x.id));add.forEach(x=>newIds.add(x.id));items=add.concat(items)}
     else{items=j.items}
     lastNow=j.now||new Date().toISOString();
-    render();$('st').textContent=`${t2(lastNow)} 기준 · 30초마다 자동 새로고침`}
+    fillNames();render();$('st').textContent=`${t2(lastNow)} 기준 · 30초마다 자동 새로고침`}
   catch(e){$('st').textContent='불러오지 못했어요. 새로고침을 눌러 주세요.'}}
 function start(){$('login').hidden=true;$('setup').hidden=true;$('app').hidden=false;$('out').hidden=false;load(false);clearInterval(timer);timer=setInterval(()=>load(true),30000)}
 $('ref').onclick=()=>load(false);
