@@ -189,6 +189,7 @@ nav.side .gnav.cur,nav.side .gnav:hover{background:var(--amber);color:#fff}nav.s
 .gpts li::before{content:counter(g);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:#1f3f9a;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
 .gpts b{display:block}.gpts span{color:var(--mute);font-size:14px}
 .gsay{grid-column:1/-1;margin:10px 0 0;font-size:14px;color:var(--mute)}.gsay b{color:var(--red);margin-right:6px}
+.gext{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px 14px}.gext .btn{text-decoration:none;display:inline-flex;align-items:center}.gext p{flex-basis:100%}
 .gft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding:10px 16px;background:var(--panel)}
 .gft label{margin:0;display:flex;gap:8px;align-items:center;cursor:pointer}
 .gft input{width:22px;height:22px;accent-color:var(--green)}
@@ -505,7 +506,7 @@ const GD=[
 {p:14,c:0,t:'특허로 첫 화면에서 볼 곳 6군데',pts:[['주소: patent.go.kr','특허청 전자출원 시스템 「특허로」'],['로그인 사용자·고객번호','이름과 특허고객번호, 미반환수수료·미수신 통지서 건수'],['특허고객등록·인증서관리','고객번호가 없으면 여기서 신청'],['출원 / 심판 전환','출원할 때는 「출원」 선택 상태'],['신청/제출 메뉴','국내출원 시작 메뉴'],['웹작성/제출','특허·실용·디자인·상표 바로가기']]},
 {p:15,c:0,t:'국내출원은 「신청/제출」에서 시작한다',pts:[['신청/제출','마우스를 올리면 전체 메뉴가 펼쳐진다'],['국내출원','국내 특허·실용·디자인·상표 출원의 시작점'],['특허고객정보관리','My특허로에서 고객번호와 출원인 정보 확인·수정'],['증명서발급','조회/발급에서 출원사실증명원 등 발급'],['수수료납부','수수료관리에서 출원 수수료 납부']]},
 {p:16,c:0,t:'국내출원 전체 흐름 4단계',pts:[['출원신청 사전절차','특허고객번호 신청, 인증서 등록·발급. 공동출원이면 전원이 거친다'],['전자출원SW 설치','명세서·보정서·의견서, 위임장·증명서 작성용 프로그램'],['명세서/서식 작성','문서와 첨부서류 작성 후 출원서 작성. 사사정보도 여기서'],['온라인제출','서류를 모두 첨부해 제출하면 출원번호가 바로 나온다']]},
-{p:20,c:1,t:'처음이라면 ①번 초보자용 하나로 충분하다',pts:[['초보자용 일괄 설치','서식작성기·명세서작성기·통지서열람기를 한 번에 (951MB)'],['통합서식작성기 PKEAPS','출원서·국제상표·국제디자인 서식, 첨부서류'],['명세서작성기 MOIP-Editor','명세서·PCT명세서 작성 전용 워드'],['통합명세서작성기 NK-Editor','명세서·PCT명세서 작성 전용 워드'],['통지서 열람기','특허청이 보낸 통지서·증명서 열람·인쇄'],['사용설명서','프로그램마다 있는 설명서 버튼']]},
+{p:20,c:1,ext:[['https://www.patent.go.kr/smart/jsp/kiponet/ma/websolution/OnlineInstall.do','특허로 설치 페이지 바로가기'],['https://www.patent.go.kr/smart/portal/Main.do','특허로 첫 화면']],t:'처음이라면 ①번 초보자용 하나로 충분하다',pts:[['초보자용 일괄 설치','서식작성기·명세서작성기·통지서열람기를 한 번에 (951MB)'],['통합서식작성기 PKEAPS','출원서·국제상표·국제디자인 서식, 첨부서류'],['명세서작성기 MOIP-Editor','명세서·PCT명세서 작성 전용 워드'],['통합명세서작성기 NK-Editor','명세서·PCT명세서 작성 전용 워드'],['통지서 열람기','특허청이 보낸 통지서·증명서 열람·인쇄'],['사용설명서','프로그램마다 있는 설명서 버튼']]},
 {p:21,c:2,t:'명세서작성기를 열면 「국내출원 새문서」부터 누른다',pts:[['국내출원 새문서(N)','명세서작성기를 열고 맨 왼쪽 버튼을 누른다'],['특허/실용신안 · 디자인 · 상표 문서','특허는 「특허/실용신안 문서」 → 「특허명세서(국어)」를 고르고 확인. 디자인은 「디자인문서」']]},
 {p:22,c:2,t:'항목을 차례로 채우고, 청구범위에 가장 공을 들인다',pts:[['왼쪽 항목 목록','발명의 명칭 → 기술분야 → 배경기술 → 발명의 내용 → 도면 설명 → 구체적 내용 → 부호의 설명 → 청구범위 → 요약서 → 도면'],['【청구범위】【청구항 1】','가장 중요한 항목. 권리 범위가 여기서 정해진다'],['아래 도움말 칸','항목을 누르면 무엇을 적는지 안내가 뜬다']],link:[4,'4단계 명세서 초안에서 쓴 글을 항목별로 붙여 넣으면 됩니다.']},
 {p:23,c:2,t:'모범명세서는 「바로가기」에서 본다',pts:[['명세서작성기(MOIP-Editor)','설치한 프로그램을 여기서 실행'],['바로가기','모범명세서 보기 (고객지원 > 참고자료 > 작성사례 > 명세서)'],['첨부서류 입력기','위임장·증명서 등을 스캔·변환해 첨부'],['통합서식작성기(PKEAPS)','출원서·의견서·등록·심판 서식 작성 후 제출'],['웹작성/제출','프로그램 없이 웹 화면에서 서식을 직접 작성·제출']]},
@@ -540,7 +541,7 @@ function gDraw(){const d=gget(),n=GD.filter(x=>d[x.p]).length;
   $('gList').innerHTML=it.map(([x,i])=>`<article class="gcard ${d[x.p]?'ok':''}" id="g${x.p}"><div class="ghd"><span class="n">화면 ${i+1}/${GD.length}</span><h3>${esc(x.t)}</h3></div>
 <div class="gbody"><button class="gimg" data-gz="${i}" aria-label="${esc(x.t)} 크게 보기"><img src="img/guide/p${x.p}.jpg" width="1400" height="801" loading="lazy" decoding="async" alt="${esc(x.t)} 실제 화면"><span>크게 보기</span></button>
 <ol class="gpts">${x.pts.map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('')}</ol></div>
-<div class="gft"><label><input type="checkbox" data-gk="${x.p}" ${d[x.p]?'checked':''}> 내 화면에서 해 봤어요</label>${x.link?`<button class="btn ghost sm" data-go="${x.link[0]}">${x.link[0]}단계로 가기</button>`:''}</div>${x.link?`<p class="src" style="margin:0;padding:0 16px 10px;background:var(--panel)">${esc(x.link[1])}</p>`:''}</article>`).join('')+GTIP[GC];
+${x.ext?`<div class="gext">${x.ext.map((e,j)=>`<a class="btn ${j?'ghost ':''}sm" href="${e[0]}" target="_blank" rel="noopener">${esc(e[1])} ↗</a>`).join('')}<p class="src" style="margin:4px 0 0">새 창으로 열립니다. 주소는 캡처 화면 기준이라, 열리지 않으면 특허로 첫 화면 → 신청/제출 → 국내출원 → 전자출원SW 설치로 들어가세요.</p></div>`:''}<div class="gft"><label><input type="checkbox" data-gk="${x.p}" ${d[x.p]?'checked':''}> 내 화면에서 해 봤어요</label>${x.link?`<button class="btn ghost sm" data-go="${x.link[0]}">${x.link[0]}단계로 가기</button>`:''}</div>${x.link?`<p class="src" style="margin:0;padding:0 16px 10px;background:var(--panel)">${esc(x.link[1])}</p>`:''}</article>`).join('')+GTIP[GC];
   $('gPrev').disabled=GC===0;$('gNext').textContent=GC===GCH.length-1?'처음 묶음으로':'다음 묶음';
 }
 function gOpen(c){GV=1;if(c!=null)GC=c;drawNav();gDraw();window.scrollTo({top:document.querySelector('.wrap').offsetTop-10});try{history.replaceState(null,'','#screens')}catch(x){}}
